@@ -71,20 +71,18 @@ export const rules = [
  * Galeri suasana. Untuk mengganti foto: taruh file baru di /public/gallery/
  * (disarankan JPG/WebP, sisi panjang ±1600 px) lalu ubah `src` di sini.
  * `size`: 'big' = 2x2, 'tall' = 1x2, 'wide' = 2x1, kosong = 1x1.
- * Sementara masih memakai potongan post Instagram (resolusi rendah).
+ * Semua foto interior asli dari pemilik.
  */
 export type GalleryItem = { src: string; label: string; size?: 'big' | 'tall' | 'wide' }
 
 export const gallery: GalleryItem[] = [
-  { src: '/ig/view-kolam.webp', label: 'View kolam & kota', size: 'big' },
-  { src: '/ig/booth-hijau.webp', label: 'Booth hijau', size: 'tall' },
-  { src: '/ig/signature-drinks.webp', label: 'Signature drinks' },
-  { src: '/ig/mont-blanc.webp', label: 'Mont Blanc' },
-  { src: '/ig/interior-mural.webp', label: 'Mural gunung', size: 'wide' },
-  { src: '/ig/private-space.webp', label: 'Meja panjang', size: 'tall' },
-  { src: '/ig/kolam-renang.webp', label: 'Kolam renang' },
-  { src: '/ig/rooftop.webp', label: 'Area semi-outdoor', size: 'wide' },
-  { src: '/ig/tiramisu.webp', label: 'Classic tiramisu' },
+  { src: '/gallery/jendela-kolam.webp', label: 'Meja di jendela lengkung, menghadap kolam renang', size: 'big' },
+  { src: '/gallery/bar-lorong.webp', label: 'Bar dan lorong dengan logo Marquis', size: 'tall' },
+  { src: '/gallery/detail-mural.webp', label: 'Bar dengan mural gunung bercahaya' },
+  { src: '/gallery/detail-tanaman.webp', label: 'Tanaman dan jendela lengkung' },
+  { src: '/gallery/deretan-jendela.webp', label: 'Deretan meja di tepi jendela lengkung', size: 'tall' },
+  { src: '/gallery/ruang-makan.webp', label: 'Ruang makan dengan lengkung hijau dan booth', size: 'big' },
+  { src: '/gallery/pintu-lengkung.webp', label: 'Sudut dengan pintu lengkung', size: 'tall' },
 ]
 
 /** Layanan (terlihat dari Instagram & buku menu). */

@@ -166,7 +166,7 @@ export function Spaces() {
           </a>
         </Reveal>
 
-        <div className="mt-12 grid auto-rows-[9.5rem] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[12rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[14rem]">
+        <div className="mt-12 grid auto-rows-[8.5rem] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[12rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[14rem]">
           {gallery.map((_, i) => (
             <Tile key={i} i={i} onOpen={openAt} />
           ))}

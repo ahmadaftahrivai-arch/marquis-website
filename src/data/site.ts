@@ -78,11 +78,13 @@ export type GalleryItem = { src: string; label: string; size?: 'big' | 'tall' | 
 export const gallery: GalleryItem[] = [
   { src: '/gallery/jendela-kolam.webp', label: 'Meja di jendela lengkung, menghadap kolam renang', size: 'big' },
   { src: '/gallery/bar-lorong.webp', label: 'Bar dan lorong dengan logo Marquis', size: 'tall' },
-  { src: '/gallery/detail-mural.webp', label: 'Bar dengan mural gunung bercahaya' },
-  { src: '/gallery/detail-tanaman.webp', label: 'Tanaman dan jendela lengkung' },
-  { src: '/gallery/deretan-jendela.webp', label: 'Deretan meja di tepi jendela lengkung', size: 'tall' },
+  { src: '/gallery/mural-gunung.webp', label: 'Ruang utama dengan mural gunung bercahaya', size: 'tall' },
+  { src: '/gallery/rooftop-kolam.webp', label: 'Rooftop menghadap kolam renang', size: 'tall' },
   { src: '/gallery/ruang-makan.webp', label: 'Ruang makan dengan lengkung hijau dan booth', size: 'big' },
+  { src: '/gallery/area-kolam.webp', label: 'Area duduk di tepi kolam', size: 'tall' },
+  { src: '/gallery/deretan-jendela.webp', label: 'Deretan meja di tepi jendela lengkung', size: 'tall' },
   { src: '/gallery/pintu-lengkung.webp', label: 'Sudut dengan pintu lengkung', size: 'tall' },
+  { src: '/gallery/rooftop-teras.webp', label: 'Teras rooftop dengan lampu gantung', size: 'big' },
 ]
 
 /** Layanan (terlihat dari Instagram & buku menu). */

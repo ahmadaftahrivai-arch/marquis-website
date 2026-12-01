@@ -87,25 +87,22 @@ export const gallery: GalleryItem[] = [
   { src: '/ig/tiramisu.webp', label: 'Classic tiramisu' },
 ]
 
-/** Layanan (terlihat dari Instagram & buku menu). `wa` = pesan pembuka WhatsApp. */
+/** Layanan (terlihat dari Instagram & buku menu). */
 export const services = [
   {
     title: 'VIP Room',
     desc: 'Ruang privat untuk keluarga, teman, atau rekan kerja.',
     img: '/ig/vip-room.webp',
-    wa: 'Halo Marquis, saya mau tanya soal VIP Room.',
   },
   {
     title: 'Romantic Dinner',
     desc: 'Makan malam berdua dengan meja yang ditata khusus.',
     img: '/ig/romantic-dinner.webp',
-    wa: 'Halo Marquis, saya mau tanya paket Romantic Dinner.',
   },
   {
     title: 'Tiramisu Whole',
     desc: 'Tiramisu utuh 14 & 18 cm untuk perayaan atau hantaran.',
     img: '/food/tiramisu-whole.webp',
     cutout: true,
-    wa: 'Halo Marquis, saya mau pesan Tiramisu Whole.',
   },
 ]

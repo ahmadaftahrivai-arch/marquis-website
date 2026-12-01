@@ -1,7 +1,5 @@
 import { motion } from 'motion/react'
-import { ArrowUpRightIcon } from 'lucide-react'
-import { services, waLink } from '@/data/site'
-import { cn } from '@/lib/utils'
+import { services } from '@/data/site'
 import { Eyebrow } from './brand'
 import { Reveal, staggerChild, staggerParent } from './motion'
 
@@ -26,11 +24,7 @@ export function Services() {
         >
           {services.map((s) => (
             <motion.li key={s.title} variants={staggerChild} className="group flex flex-col items-center text-center">
-              <a
-                href={waLink(s.wa)}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${s.title}: tanya via WhatsApp`}
+              <div
                 className="relative block w-full max-w-[20rem] overflow-hidden rounded-t-full rounded-b-[1.5rem] bg-emerald p-2 shadow-[0_30px_60px_-30px_rgb(7_42_33/0.5)]"
               >
                 <span className="relative block aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[1.1rem] ring-1 ring-gold/40">
@@ -42,20 +36,9 @@ export function Services() {
                     <img src={s.img} alt={s.title} loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-110" />
                   )}
                 </span>
-              </a>
+              </div>
               <h3 className="mt-7 text-3xl text-emerald">{s.title}</h3>
               <p className="mt-2 max-w-[18rem] text-sm leading-relaxed text-ink/60">{s.desc}</p>
-              <a
-                href={waLink(s.wa)}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  'mt-5 inline-flex items-center gap-1.5 rounded-full border border-emerald/25 px-5 py-2.5 text-sm font-medium text-emerald transition-colors',
-                  'hover:border-emerald hover:bg-emerald hover:text-gold-soft',
-                )}
-              >
-                Tanya via WhatsApp <ArrowUpRightIcon className="size-4" />
-              </a>
             </motion.li>
           ))}
         </motion.ul>

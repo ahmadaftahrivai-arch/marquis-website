@@ -1,4 +1,5 @@
 import { MotionConfig } from 'motion/react'
+import { Cursor } from '@/components/site/Cursor'
 import { Hero } from '@/components/site/Hero'
 import { Navbar } from '@/components/site/Navbar'
 import { Signature } from '@/components/site/Signature'
@@ -35,6 +36,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <Cursor />
       <Navbar />
       <main>
         {page === 'home' && <Home />}

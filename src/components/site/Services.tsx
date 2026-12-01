@@ -35,7 +35,7 @@ export function Arch({ s, onOpen }: { s: Service; onOpen?: () => void }) {
   )
   const frame = 'relative block w-full max-w-[20rem] overflow-hidden rounded-t-full rounded-b-[1.5rem] bg-emerald p-2 shadow-[0_30px_60px_-30px_rgb(7_42_33/0.5)]'
   return onOpen ? (
-    <button onClick={onOpen} aria-label={`${t('Lihat foto', 'View photos')} ${title}`} className={`${frame} cursor-zoom-in`}>
+    <button onClick={onOpen} data-cursor={t('Lihat', 'View')} aria-label={`${t('Lihat foto', 'View photos')} ${title}`} className={frame}>
       {inner}
     </button>
   ) : (

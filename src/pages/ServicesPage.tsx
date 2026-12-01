@@ -49,6 +49,7 @@ export function ServicesPage() {
                         <motion.button
                           whileHover={{ y: -4 }}
                           onClick={() => setOpen({ s, i })}
+                          data-cursor={t('Lihat', 'View')}
                           aria-label={t(p.label)}
                           className="block w-full overflow-hidden rounded-xl ring-1 ring-ink/10 transition-shadow hover:shadow-lg hover:ring-gold/60"
                         >

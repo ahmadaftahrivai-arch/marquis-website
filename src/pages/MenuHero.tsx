@@ -96,6 +96,7 @@ export function MenuHero() {
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.18}
         onDragEnd={onDragEnd}
+        data-cursor={reduce ? undefined : t('Geser', 'Drag')}
         className="absolute inset-0 flex cursor-grab items-center justify-center active:cursor-grabbing"
       >
         <motion.div className="flex items-center justify-center" {...enter(0, { scale: 0.45, rotate: -140 })}>

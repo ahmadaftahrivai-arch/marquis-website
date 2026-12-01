@@ -24,6 +24,7 @@ function Tile({ i, onOpen }: { i: number; onOpen: (i: number) => void }) {
   return (
     <motion.button
       onClick={() => onOpen(i)}
+      data-cursor={t('Lihat', 'View')}
       aria-label={`${t('Buka foto', 'Open photo')}: ${t(g.label)}`}
       className={cn('group relative overflow-hidden rounded-[1.25rem] bg-forest text-left', span[g.size ?? ''])}
     >
@@ -114,7 +115,7 @@ export function GalleryPreview() {
         </Reveal>
         <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {picks.map((g, i) => (
-            <Link key={g.src} href="/galeri" aria-label={t('Lihat galeri', 'View gallery')} className={cn('group relative overflow-hidden rounded-[1.25rem] bg-forest', i % 2 ? 'md:mt-10' : '')}>
+            <Link key={g.src} href="/galeri" data-cursor={t('Galeri', 'Gallery')} aria-label={t('Lihat galeri', 'View gallery')} className={cn('group relative overflow-hidden rounded-[1.25rem] bg-forest', i % 2 ? 'md:mt-10' : '')}>
               <motion.img
                 src={g.src}
                 alt={t(g.label)}

@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Playfair Display Variable', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+    --color-emerald: var(--emerald);
+    --color-emerald-2: var(--emerald-2);
+    --color-forest: var(--forest);
+    --color-gold: var(--gold);
+    --color-gold-soft: var(--gold-soft);
+    --color-gold-deep: var(--gold-deep);
+    --color-marble: var(--marble);
+    --color-paper: var(--paper);
+    --color-ink: var(--ink);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+    /* Identitas Marquis: hijau zamrud, emas, marmer (diambil dari buku menu) */
+    --emerald: #0b4434;
+    --emerald-2: #0f5642;
+    --forest: #072a21;
+    --gold: #d9a441;
+    --gold-soft: #ecc97c;
+    --gold-deep: #9a6d22;
+    --marble: #f6f2eb;
+    --paper: #efe7d8;
+    --ink: #12261f;
+
+    --background: var(--marble);
+    --foreground: var(--ink);
+    --card: #fffdf9;
+    --card-foreground: var(--ink);
+    --popover: #fffdf9;
+    --popover-foreground: var(--ink);
+    --primary: var(--emerald);
+    --primary-foreground: var(--marble);
+    --secondary: #e9e1d1;
+    --secondary-foreground: var(--ink);
+    --muted: #ebe4d6;
+    --muted-foreground: #56665e;
+    --accent: #e4dac6;
+    --accent-foreground: var(--ink);
+    --destructive: #b42318;
+    --border: rgb(18 38 31 / 0.12);
+    --input: rgb(18 38 31 / 0.2);
+    --ring: var(--gold);
+    --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--forest);
+  }
+}
+
+@layer utilities {
+  .marble {
+    background-color: var(--marble);
+    background-image: linear-gradient(rgb(246 242 235 / 0.55), rgb(246 242 235 / 0.55)), url("./assets/marble.webp");
+    background-size: cover;
+    background-position: center;
+  }
+  .emerald-noise {
+    background-color: var(--emerald);
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgb(217 164 65 / 0.14), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgb(15 86 66 / 0.9), transparent 60%);
+  }
+  /* bingkai garis emas ganda seperti buku menu */
+  .gold-frame {
+    position: relative;
+  }
+  .gold-frame::before,
+  .gold-frame::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid rgb(217 164 65 / 0.55);
+    border-radius: inherit;
+  }
+  .gold-frame::before { inset: 10px; }
+  .gold-frame::after { inset: 16px; border-color: rgb(217 164 65 / 0.25); }
+
+  .text-gold-shine {
+    background: linear-gradient(100deg, var(--gold-deep) 0%, var(--gold-soft) 35%, var(--gold) 55%, var(--gold-deep) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 6s linear infinite;
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .plate-shadow { filter: drop-shadow(0 28px 30px rgb(4 24 18 / 0.45)) drop-shadow(0 6px 8px rgb(4 24 18 / 0.25)); }
+  .plate-shadow-soft { filter: drop-shadow(0 18px 22px rgb(18 38 31 / 0.22)); }
+}
+
+@keyframes shine {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .text-gold-shine { animation: none; }
+}

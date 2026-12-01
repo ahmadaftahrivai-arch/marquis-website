@@ -1,0 +1,198 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'motion/react'
+import { splitText, createTimeline, stagger } from 'animejs'
+import { ArrowRightIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { openStatus, waLink } from '@/data/site'
+import { Bird, DrawnBird, Eyebrow } from './brand'
+
+const ease = [0.16, 1, 0.3, 1] as const
+
+function Plate({
+  src,
+  alt,
+  className,
+  mx,
+  my,
+  depth,
+  delay,
+  spin = 0,
+}: {
+  src: string
+  alt: string
+  className: string
+  mx: MotionValue<number>
+  my: MotionValue<number>
+  depth: number
+  delay: number
+  spin?: number
+}) {
+  const reduce = useReducedMotion()
+  const x = useTransform(mx, (v) => v * depth)
+  const y = useTransform(my, (v) => v * depth)
+  return (
+    <motion.div style={{ x, y }} className={`absolute ${className}`}>
+      <motion.img
+        src={src}
+        alt={alt}
+        draggable={false}
+        initial={reduce ? false : { opacity: 0, scale: 0.6, rotate: -40, y: 60 }}
+        animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
+        transition={{ duration: 1.4, ease, delay }}
+        className="plate-shadow size-full object-contain select-none"
+        style={spin && !reduce ? { animation: `spin ${spin}s linear infinite` } : undefined}
+      />
+    </motion.div>
+  )
+}
+
+export function Hero() {
+  const ref = useRef<HTMLElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const reduce = useReducedMotion()
+  const [status, setStatus] = useState(() => openStatus())
+
+  useEffect(() => {
+    const t = setInterval(() => setStatus(openStatus()), 60_000)
+    return () => clearInterval(t)
+  }, [])
+
+  // parallax mengikuti kursor
+  const mx = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 })
+  const my = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 })
+  function onMove(e: React.PointerEvent) {
+    if (reduce || e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    mx.set(((e.clientX - r.left) / r.width - 0.5) * 2)
+    my.set(((e.clientY - r.top) / r.height - 0.5) * 2)
+  }
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const stageY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '22%'])
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-10%'])
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.2])
+
+  // judul: kata demi kata naik (anime.js)
+  useEffect(() => {
+    const el = titleRef.current
+    if (!el || reduce) return
+    const split = splitText(el, { words: { wrap: 'clip' }, accessible: true })
+    split.words.forEach((w: HTMLElement) => {
+      const p = w.parentElement
+      if (p && p !== el) {
+        p.style.paddingBottom = '0.12em'
+        p.style.marginBottom = '-0.12em'
+      }
+    })
+    const tl = createTimeline({ delay: 500 })
+    tl.add(split.words, { y: ['105%', '0%'], duration: 1200, ease: 'out(4)', delay: stagger(60) })
+    return () => {
+      tl.revert()
+      split.revert()
+    }
+  }, [reduce])
+
+  return (
+    <section
+      id="top"
+      ref={ref}
+      onPointerMove={onMove}
+      className="emerald-noise relative isolate overflow-hidden text-marble"
+    >
+      {/* watermark burung seperti di buku menu */}
+      <Bird className="pointer-events-none absolute top-1/2 -right-[20%] -z-10 w-[120%] max-w-none -translate-y-1/2 text-gold/[0.05] md:-right-[8%] md:w-[70%]" />
+
+      <div className="mx-auto grid min-h-svh max-w-7xl items-center gap-6 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pt-24 lg:pb-10">
+        <motion.div style={{ y: textY, opacity: fade }} className="relative z-10">
+          <DrawnBird className="mb-6 h-14 w-auto sm:h-16" />
+          <Eyebrow className="text-gold-soft">Coffee & Eatery · Sumber, Cirebon</Eyebrow>
+          <h1
+            ref={titleRef}
+            className="mt-5 text-[clamp(2.7rem,7vw,5.6rem)] leading-[1.02] font-medium text-balance"
+          >
+            Datang, berkumpul, <em className="font-normal text-gold">rayakan</em> bersama.
+          </h1>
+
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease, delay: 1.25 }}
+            className="mt-9 flex flex-wrap gap-3"
+          >
+            <Button
+              size="lg"
+              nativeButton={false}
+              render={<a href="#menu" />}
+              className="group h-12 rounded-full bg-gold px-6 text-base font-semibold text-forest hover:bg-gold-soft"
+            >
+              Lihat menu
+              <ArrowRightIcon className="transition-transform duration-300 group-hover:translate-x-1" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              nativeButton={false}
+              render={<a href={waLink('Halo Marquis, saya mau reservasi meja.')} target="_blank" rel="noreferrer" />}
+              className="h-12 rounded-full border-gold/40 bg-transparent px-6 text-base text-marble hover:border-gold hover:bg-gold/10 hover:text-marble"
+            >
+              Reservasi
+            </Button>
+          </motion.div>
+
+          <motion.ul
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.5 }}
+            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-marble/70"
+          >
+            <li className="flex items-center gap-2">
+              <span className={`relative flex size-2.5`}>
+                {status.isOpen && <span className="absolute inset-0 animate-ping rounded-full bg-emerald-300/70" />}
+                <span className={`relative size-2.5 rounded-full ${status.isOpen ? 'bg-emerald-300' : 'bg-marble/40'}`} />
+              </span>
+              {status.text}
+            </li>
+          </motion.ul>
+        </motion.div>
+
+        {/* panggung piring */}
+        <motion.div
+          style={{ y: stageY }}
+          className="relative mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none"
+          aria-label="Hidangan khas Marquis"
+          role="img"
+        >
+          {/* cincin emas seperti piring saji */}
+          <motion.div
+            initial={reduce ? false : { scale: 0.7, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.6, ease, delay: 0.2 }}
+            className="absolute inset-[9%] rounded-full border border-gold/30"
+          />
+          <motion.div
+            initial={reduce ? false : { scale: 0.7, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.6, ease, delay: 0.35 }}
+            className="absolute inset-[15%] rounded-full border border-gold/15 bg-[radial-gradient(circle,rgb(217_164_65/0.12),transparent_70%)]"
+          />
+          <Plate src="menu/iga-sapi-bakar.webp" alt="Iga Sapi Bakar" className="inset-[17%]" mx={mx} my={my} depth={10} delay={0.4} spin={90} />
+          <Plate src="menu/classic-tiramisu.webp" alt="Classic Tiramisu" className="top-[2%] left-[0%] w-[36%]" mx={mx} my={my} depth={-22} delay={0.7} />
+          <Plate src="menu/mont-blanc.webp" alt="Mont Blanc" className="top-[0%] right-[6%] w-[19%]" mx={mx} my={my} depth={28} delay={0.85} />
+          <Plate src="menu/marquis-soto-betawi.webp" alt="Marquis Soto Betawi" className="right-[-2%] bottom-[6%] w-[38%]" mx={mx} my={my} depth={-16} delay={1} />
+          <Plate src="menu/ube-matcha-latte.webp" alt="Ube Matcha Latte" className="bottom-[2%] left-[8%] w-[17%]" mx={mx} my={my} depth={34} delay={1.15} />
+
+        </motion.div>
+      </div>
+
+      <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
+    </section>
+  )
+}

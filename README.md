@@ -1,0 +1,68 @@
+# Marquis Coffee & Eatery · konsep website
+
+> **Konsep desain untuk portofolio, bukan situs resmi Marquis.** Logo, menu, foto, dan info diambil dari buku menu PDF dan Instagram publik [@marquiscoffeeeatery](https://instagram.com/marquiscoffeeeatery). Sebelum dipublikasikan dengan domain sendiri atau ditawarkan sebagai situs resmi, minta izin pemilik Marquis.
+
+**Stack:** Vite · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui (Base UI) · Motion (motion.dev) · anime.js v4
+
+---
+
+## Studi kasus singkat
+
+### Masalah
+- Menu Marquis berupa **PDF 20 halaman (±3 MB)**. Berat dibuka di HP, tidak bisa dicari, dan teksnya kecil.
+- Info penting (jam buka, alamat lantai 2, aturan, reservasi) tersebar di Instagram dan WhatsApp.
+- Daya tarik utama tempat ini (view kolam renang, VIP room, romantic dinner) hanya terlihat kalau orang menggulir feed Instagram.
+
+### Solusi
+| Kebutuhan tamu | Jawaban di website |
+|---|---|
+| "Ada menu apa? Harganya berapa?" | **Menu digital**: 108 item, 8 kategori, pencarian instan (tekan `/`), filter *Chef* & *Pedas* |
+| "Yang enak apa?" | **Signature**: 11 rekomendasi chef, gulir horizontal |
+| "Lagi buka nggak?" | Status **Buka/Tutup real-time** berdasarkan WIB, bukan zona waktu pengunjung |
+| "Mau pesan meja" | Satu tombol **Reservasi → WhatsApp** dengan pesan otomatis |
+| "Tempatnya kayak apa?" | **Suasana** + pita feed Instagram |
+| "Di mana tepatnya?" | Peta Google + tombol petunjuk arah |
+| Pengunjung di HP | **Bar aksi melayang** (Menu · Reservasi) yang muncul setelah hero, menu navigasi layar penuh |
+
+### Prinsip desain
+Minim tulisan: biarkan foto makanan, warna brand, dan gerakan yang bercerita. Deskripsi menu, kode pesanan, dan aturan tetap ada di data (`src/data/`) kalau nanti dibutuhkan.
+
+### Identitas visual
+Diturunkan langsung dari buku menu: **hijau zamrud** `#0b4434`, **emas** `#d9a441`, **marmer** (tekstur asli dari PDF), bingkai garis emas ganda, pembatas ✦, serta **Playfair Display** untuk judul. Logo burung di-*trace* menjadi **SVG vektor** sehingga tajam di layar apa pun dan bisa dianimasikan.
+
+### Detail motion
+- **anime.js**: logo burung "digambar" garis demi garis lalu terisi gradasi emas dan melayang; judul hero muncul kata demi kata (`splitText`); pita feed Instagram berjalan (berhenti saat disentuh kursor).
+- **Motion**: piring di hero mengikuti kursor (parallax berlapis) dan piring utama berputar pelan; section Signature menempel dan bergeser horizontal mengikuti scroll, piring ikut berputar; pil tab menu bergeser (`layoutId`); kartu muncul bergiliran.
+- Semua animasi menghormati **`prefers-reduced-motion`**.
+
+### Aksesibilitas & performa
+- `lang="id"`, link "Langsung ke menu" untuk keyboard, `role="tablist"`/`aria-selected`, `aria-pressed` di filter, `aria-live` di hasil pencarian, harga dibacakan "Rp38.000".
+- Foto menu dari PDF diekstrak dengan latar transparan, dipangkas, dan dikompres ke **WebP** (rata-rata 30 KB per foto), dimuat *lazy*.
+
+---
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # hasil statis di dist/
+```
+
+## Struktur
+
+```
+src/data/menu.ts   ← seluruh menu (nama, kode, harga, iced/hot, chef, pedas, foto)
+src/data/site.ts   ← kontak, jam buka, aturan, suasana, post Instagram
+src/data/bird.ts   ← logo burung (path SVG hasil trace)
+public/menu/       ← foto menu (WebP transparan, dari PDF)
+public/ig/         ← potongan post Instagram (dari rekaman layar)
+```
+
+## Catatan untuk versi produksi
+- Foto suasana (`public/ig/`) diambil dari rekaman layar feed Instagram, jadi resolusinya rendah. Ganti dengan foto asli resolusi tinggi dari pemilik.
+- Foto minuman hanya dipasang pada menu yang jelas cocok (Mont Blanc, Vietnam Drip, Cappuccino, Ube Matcha Latte, teh). Konfirmasi ke pemilik untuk sisanya.
+- Harga mengikuti buku menu PDF; perbarui `src/data/menu.ts` kalau ada perubahan.
+
+## Deploy
+Vercel / Cloudflare Pages: import repo ini, build `npm run build`, output `dist` (terdeteksi otomatis).

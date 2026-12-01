@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { Eyebrow } from './brand'
+import { responsive } from '@/lib/img'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -8,7 +9,7 @@ export function PageHeader({ eyebrow, title, image }: { eyebrow: string; title: 
   return (
     <section className="relative isolate overflow-hidden bg-forest pt-36 pb-20 text-marble sm:pt-44 sm:pb-24">
       <motion.img
-        src={image}
+        {...responsive(image, '100vw')}
         alt=""
         initial={{ scale: 1.15, opacity: 0 }}
         animate={{ scale: 1, opacity: 0.4 }}

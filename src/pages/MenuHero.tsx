@@ -7,6 +7,7 @@ import { categories } from '@/data/menu'
 import { Link, useTitle } from '@/lib/router'
 import { cn } from '@/lib/utils'
 import { useT } from '@/lib/i18n'
+import { responsive } from '@/lib/img'
 
 /** Foto sampul tiap kategori di slider (potongan asli dari buku menu). */
 const covers: Record<string, string> = {
@@ -85,7 +86,7 @@ export function MenuHero() {
           transition={{ duration: 1.2 }}
           className="absolute inset-0 -z-20"
         >
-          <img src={slide.hero} alt="" className="size-full scale-125 object-cover opacity-45 blur-3xl saturate-150" />
+          <img {...responsive(slide.hero, '200px')} alt="" className="size-full scale-125 object-cover opacity-45 blur-3xl saturate-150" />
         </motion.div>
       </AnimatePresence>
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgb(7_42_33/0.55)_55%,rgb(7_42_33/0.95)_100%)]" />
@@ -103,7 +104,7 @@ export function MenuHero() {
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.img
             key={slide.id}
-            src={slide.hero}
+            {...responsive(slide.hero, 'min(88vw, 40rem)')}
             alt=""
             draggable={false}
             custom={dir}
@@ -203,7 +204,7 @@ export function MenuHero() {
             aria-label={`${t('Ke', 'Go to')} ${t(th.label)}`}
             className="group flex size-20 items-center justify-center rounded-xl border border-marble/15 bg-forest/50 backdrop-blur-md transition-colors hover:border-gold/60"
           >
-            <img src={th.hero} alt="" className="size-16 object-contain transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12" />
+            <img {...responsive(th.hero, '64px')} alt="" className="size-16 object-contain transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12" />
           </motion.button>
         ))}
       </div>

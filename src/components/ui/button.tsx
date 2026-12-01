@@ -1,4 +1,4 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { cloneElement, type ComponentProps, type ReactElement } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
@@ -39,18 +39,24 @@ const buttonVariants = cva(
   }
 )
 
-function Button({
-  className,
-  variant = "default",
-  size = "default",
-  ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+type ButtonProps = ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    /** Render sebagai elemen lain (mis. <a> atau <Link>), seperti prop `render` di Base UI. */
+    render?: ReactElement<{ className?: string; children?: React.ReactNode }>
+    /** Diterima demi kompatibilitas API Base UI; tidak dipakai. */
+    nativeButton?: boolean
+  }
+
+/** Tombol shadcn versi ringan (tanpa Base UI): gaya sama, bisa dirender sebagai link. */
+function Button({ className, variant = "default", size = "default", render, nativeButton: _native, children, ...props }: ButtonProps) {
+  const cls = cn(buttonVariants({ variant, size, className }))
+  if (render) {
+    return cloneElement(render, { ...(props as object), "data-slot": "button", className: cn(cls, render.props.className), children } as never)
+  }
   return (
-    <ButtonPrimitive
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
+    <button data-slot="button" className={cls} {...props}>
+      {children}
+    </button>
   )
 }
 

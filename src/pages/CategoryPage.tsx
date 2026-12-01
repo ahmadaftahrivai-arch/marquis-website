@@ -5,6 +5,7 @@ import { MenuRow } from '@/components/site/MenuRow'
 import { Link, useTitle } from '@/lib/router'
 import { slides } from './MenuHero'
 import { useT } from '@/lib/i18n'
+import { responsive } from '@/lib/img'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -34,7 +35,7 @@ export function CategoryPage({ id }: { id: string }) {
     <>
       {/* kepala halaman: nama besar + piring */}
       <section className="relative isolate overflow-hidden bg-forest pt-28 pb-16 text-marble sm:pt-32">
-        <img src={hero} alt="" className="absolute inset-0 -z-20 size-full scale-125 object-cover opacity-35 blur-3xl saturate-150" />
+        <img {...responsive(hero, '200px')} alt="" className="absolute inset-0 -z-20 size-full scale-125 object-cover opacity-35 blur-3xl saturate-150" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-forest/40 to-forest" />
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 sm:px-6 md:flex-row md:justify-between">
           <div className="text-center md:text-left">
@@ -51,7 +52,7 @@ export function CategoryPage({ id }: { id: string }) {
             </motion.h1>
           </div>
           <motion.img
-            src={hero}
+            {...responsive(hero, '20rem')}
             alt=""
             initial={{ opacity: 0, rotate: -60, scale: 0.8 }}
             animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -86,7 +87,7 @@ export function CategoryPage({ id }: { id: string }) {
                 href={`/menu/${c.id}`}
                 className={`group flex items-center gap-4 rounded-2xl border border-ink/10 bg-white/50 p-4 transition-colors hover:border-gold/60 sm:p-5 ${dir === 'next' ? 'flex-row-reverse text-right' : ''}`}
               >
-                <img src={slides.find((s) => s.id === c.id)?.hero ?? c.cover} alt="" className="size-14 object-contain transition-transform duration-500 group-hover:rotate-12 sm:size-20" />
+                <img {...responsive(slides.find((s) => s.id === c.id)?.hero ?? c.cover, '80px')} alt="" className="size-14 object-contain transition-transform duration-500 group-hover:rotate-12 sm:size-20" />
                 <span className="min-w-0">
                   <span className="flex items-center gap-1 text-xs text-ink/50 data-[dir=next]:justify-end" data-dir={dir}>
                     {dir === 'prev' ? <ArrowLeftIcon className="size-3.5" /> : null}

@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { Lightbox } from './Lightbox'
 import { Reveal } from './motion'
 import { useT } from '@/lib/i18n'
+import { responsive } from '@/lib/img'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -30,7 +31,7 @@ function Tile({ i, onOpen }: { i: number; onOpen: (i: number) => void }) {
     >
       <motion.img
         layoutId={`gal-${i}`}
-        src={g.src}
+        {...responsive(g.src, g.size === 'big' || g.size === 'wide' ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw')}
         alt={t(g.label)}
         loading="lazy"
         initial={reduce ? false : { scale: 1.25 }}
@@ -117,7 +118,7 @@ export function GalleryPreview() {
           {picks.map((g, i) => (
             <Link key={g.src} href="/galeri" data-cursor={t('Galeri', 'Gallery')} aria-label={t('Lihat galeri', 'View gallery')} className={cn('group relative overflow-hidden rounded-[1.25rem] bg-forest', i % 2 ? 'md:mt-10' : '')}>
               <motion.img
-                src={g.src}
+                {...responsive(g.src, '(min-width: 768px) 25vw, 50vw')}
                 alt={t(g.label)}
                 loading="lazy"
                 initial={reduce ? false : { scale: 1.2, opacity: 0 }}

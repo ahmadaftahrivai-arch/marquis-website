@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { MenuIcon, MessageCircleIcon, UtensilsIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { site, waLink } from '@/data/site'
 import { Link, usePath } from '@/lib/router'
 import { setLang, useLang, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { Logo } from './brand'
+import { Drawer } from './Drawer'
 
 /** Link aktif mengikuti halaman: Menu juga aktif di /menu/<kategori>. */
 const isActive = (href: string, path: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'))
@@ -47,6 +47,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [showBar, setShowBar] = useState(false)
   const [open, setOpen] = useState(false)
+  const closeDrawer = useCallback(() => setOpen(false), [])
   const path = usePath()
   useMotionValueEvent(scrollY, 'change', (y) => {
     setScrolled(y > 30)
@@ -93,16 +94,17 @@ export function Navbar() {
             >
               {t('Reservasi', 'Book a table')}
             </Button>
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger
-                render={
-                  <Button variant="ghost" size="icon-lg" className="text-marble hover:bg-white/10 hover:text-marble md:hidden" aria-label={t('Buka navigasi', 'Open navigation')} />
-                }
-              >
-                <MenuIcon className="size-5" />
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[86%] border-l-gold/20 bg-forest p-7 text-marble">
-                <SheetTitle className="sr-only">{t('Navigasi', 'Navigation')}</SheetTitle>
+            <Button
+              variant="ghost"
+              size="icon-lg"
+              onClick={() => setOpen(true)}
+              aria-label={t('Buka navigasi', 'Open navigation')}
+              aria-expanded={open}
+              className="text-marble hover:bg-white/10 hover:text-marble md:hidden"
+            >
+              <MenuIcon className="size-5" />
+            </Button>
+            <Drawer open={open} onClose={closeDrawer} label={t('Navigasi', 'Navigation')} closeLabel={t('Tutup', 'Close')}>
                 <Logo />
                 <ul className="mt-10 flex flex-col gap-1">
                   {links.map((l, i) => (
@@ -122,8 +124,7 @@ export function Navbar() {
                   <p>{site.address}</p>
                   <p>{site.area}</p>
                 </div>
-              </SheetContent>
-            </Sheet>
+            </Drawer>
           </div>
         </nav>
       </motion.header>

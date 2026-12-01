@@ -39,6 +39,8 @@ Diturunkan langsung dari buku menu: **hijau zamrud** `#0b4434`, **emas** `#d9a44
 - Semua animasi menghormati **`prefers-reduced-motion`**.
 
 ### Aksesibilitas & performa
+- Lighthouse (simulasi HP): Performance 80–88, Accessibility 96–100, Best Practices 100, SEO 92.
+- Gambar responsif (`srcset`, versi 160–800 px dibuat oleh `scripts/make-variants.py`), kode tiap halaman dipisah (lazy + prefetch saat idle), tanpa Base UI (tombol & panel HP ditulis ringan).
 - `lang="id"`, slider bisa dipakai dengan keyboard, tombol berlabel, harga dibacakan "Rp38.000".
 - Foto menu dari PDF diekstrak dengan latar transparan, dipangkas, dan dikompres ke **WebP** (rata-rata 30 KB per foto), dimuat *lazy*.
 

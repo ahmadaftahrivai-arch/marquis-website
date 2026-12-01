@@ -8,6 +8,7 @@ import { Reveal } from '@/components/site/motion'
 import { useT } from '@/lib/i18n'
 import { useTitle } from '@/lib/router'
 import { cn } from '@/lib/utils'
+import { responsive } from '@/lib/img'
 
 /** Halaman /layanan: tiap layanan dalam satu baris (foto lengkung + info + poster). */
 export function ServicesPage() {
@@ -53,7 +54,7 @@ export function ServicesPage() {
                           aria-label={t(p.label)}
                           className="block w-full overflow-hidden rounded-xl ring-1 ring-ink/10 transition-shadow hover:shadow-lg hover:ring-gold/60"
                         >
-                          <img src={p.src} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                          <img {...responsive(p.src, '(min-width: 768px) 12vw, 25vw')} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover" />
                         </motion.button>
                       </li>
                     ))}

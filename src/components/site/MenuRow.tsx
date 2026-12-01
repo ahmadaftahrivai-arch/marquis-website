@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { ChefHatIcon, CoffeeIcon, FlameIcon, SnowflakeIcon } from 'lucide-react'
 import { formatK, formatRp, type Item } from '@/data/menu'
 import { useT } from '@/lib/i18n'
+import { responsive } from '@/lib/img'
 
 export function MenuRow({ item, delay, reserve = true }: { item: Item & { category?: string }; delay: number; reserve?: boolean }) {
   const t = useT()
@@ -16,7 +17,7 @@ export function MenuRow({ item, delay, reserve = true }: { item: Item & { catego
     >
       {item.img ? (
         <img
-          src={item.img}
+          {...responsive(item.img, '80px')}
           alt=""
           loading="lazy"
           className="plate-shadow-soft size-16 shrink-0 object-contain transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-12 sm:size-20"

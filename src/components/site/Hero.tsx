@@ -16,6 +16,7 @@ import { Link } from '@/lib/router'
 import { Bird, DrawnBird, Eyebrow, Logo } from './brand'
 import { Curtain, CURTAIN_DELAY, useFirstVisit } from './Curtain'
 import { useLang, useT } from '@/lib/i18n'
+import { responsive } from '@/lib/img'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -29,6 +30,7 @@ function Plate({
   delay,
   offset,
   spin = 0,
+  sizes,
 }: {
   src: string
   alt: string
@@ -39,6 +41,8 @@ function Plate({
   delay: number
   offset: number
   spin?: number
+  /** lebar tampil piring, untuk memilih versi gambar */
+  sizes: string
 }) {
   const reduce = useReducedMotion()
   const x = useTransform(mx, (v) => v * depth)
@@ -46,7 +50,7 @@ function Plate({
   return (
     <motion.div style={{ x, y }} className={`absolute ${className}`}>
       <motion.img
-        src={src}
+        {...responsive(src, sizes)}
         alt={alt}
         draggable={false}
         initial={reduce ? false : { opacity: 0, scale: 0.6, rotate: -40, y: 60 }}
@@ -195,11 +199,11 @@ export function Hero() {
             transition={{ duration: 1.6, ease, delay: 0.35 + D }}
             className="absolute inset-[15%] rounded-full border border-gold/15 bg-[radial-gradient(circle,rgb(217_164_65/0.12),transparent_70%)]"
           />
-          <Plate src="/food/iga-sapi-bakar.webp" alt="Iga Sapi Bakar" className="inset-[17%]" mx={mx} my={my} depth={10} delay={0.4} offset={D} spin={90} />
-          <Plate src="/food/classic-tiramisu.webp" alt="Classic Tiramisu" className="top-[2%] left-[0%] w-[36%]" mx={mx} my={my} depth={-22} delay={0.7} offset={D} />
-          <Plate src="/food/mont-blanc.webp" alt="Mont Blanc" className="top-[0%] right-[6%] w-[19%]" mx={mx} my={my} depth={28} delay={0.85} offset={D} />
-          <Plate src="/food/marquis-soto-betawi.webp" alt="Marquis Soto Betawi" className="right-[-2%] bottom-[6%] w-[38%]" mx={mx} my={my} depth={-16} delay={1} offset={D} />
-          <Plate src="/food/ube-matcha-latte.webp" alt="Ube Matcha Latte" className="bottom-[2%] left-[8%] w-[17%]" mx={mx} my={my} depth={34} delay={1.15} offset={D} />
+          <Plate sizes="(min-width: 1024px) 30vw, 60vw" src="/food/iga-sapi-bakar.webp" alt="Iga Sapi Bakar" className="inset-[17%]" mx={mx} my={my} depth={10} delay={0.4} offset={D} spin={90} />
+          <Plate sizes="(min-width: 1024px) 15vw, 32vw" src="/food/classic-tiramisu.webp" alt="Classic Tiramisu" className="top-[2%] left-[0%] w-[36%]" mx={mx} my={my} depth={-22} delay={0.7} offset={D} />
+          <Plate sizes="(min-width: 1024px) 8vw, 17vw" src="/food/mont-blanc.webp" alt="Mont Blanc" className="top-[0%] right-[6%] w-[19%]" mx={mx} my={my} depth={28} delay={0.85} offset={D} />
+          <Plate sizes="(min-width: 1024px) 16vw, 34vw" src="/food/marquis-soto-betawi.webp" alt="Marquis Soto Betawi" className="right-[-2%] bottom-[6%] w-[38%]" mx={mx} my={my} depth={-16} delay={1} offset={D} />
+          <Plate sizes="(min-width: 1024px) 7vw, 15vw" src="/food/ube-matcha-latte.webp" alt="Ube Matcha Latte" className="bottom-[2%] left-[8%] w-[17%]" mx={mx} my={my} depth={34} delay={1.15} offset={D} />
 
         </motion.div>
       </div>

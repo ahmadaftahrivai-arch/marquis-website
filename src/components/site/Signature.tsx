@@ -6,6 +6,7 @@ import { Link } from '@/lib/router'
 import { cn } from '@/lib/utils'
 import { Eyebrow } from './brand'
 import { useT } from '@/lib/i18n'
+import { responsive } from '@/lib/img'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const AUTOPLAY = 5000
@@ -103,7 +104,7 @@ export function Signature() {
           <AnimatePresence initial={false} custom={dir} mode="popLayout">
             <motion.img
               key={item.name}
-              src={item.img}
+              {...responsive(item.img!, '(min-width: 1024px) 30rem, 80vw')}
               alt={item.name}
               custom={dir}
               variants={{
@@ -170,7 +171,7 @@ export function Signature() {
                 {i === index && (
                   <motion.span layoutId="sig-ring" className="absolute inset-0 rounded-full ring-2 ring-gold-deep" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
                 )}
-                <img src={p.img} alt="" loading="lazy" className="size-[84%] object-contain transition-transform duration-500 group-hover:rotate-12" />
+                <img {...responsive(p.img!, '72px')} alt="" loading="lazy" className="size-[84%] object-contain transition-transform duration-500 group-hover:rotate-12" />
               </button>
             ))}
           </div>

@@ -7,6 +7,7 @@ import { Eyebrow } from './brand'
 import { Lightbox } from './Lightbox'
 import { Reveal, staggerChild, staggerParent } from './motion'
 import { useT } from '@/lib/i18n'
+import { responsive } from '@/lib/img'
 
 export function Arch({ s, onOpen }: { s: Service; onOpen?: () => void }) {
   const t = useT()
@@ -15,12 +16,12 @@ export function Arch({ s, onOpen }: { s: Service; onOpen?: () => void }) {
     <span className="relative block aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[1.1rem] ring-1 ring-gold/40">
       {s.cutout ? (
         <span className="emerald-noise flex size-full items-center justify-center">
-          <img src={s.img} alt={title} loading="lazy" className="plate-shadow w-[78%] object-contain transition-transform duration-700 ease-out-expo group-hover:scale-110 group-hover:-rotate-6" />
+          <img {...responsive(s.img, '16rem')} alt={title} loading="lazy" className="plate-shadow w-[78%] object-contain transition-transform duration-700 ease-out-expo group-hover:scale-110 group-hover:-rotate-6" />
         </span>
       ) : (
         <motion.img
           layoutId={s.photos ? `svc-${s.title.id}-0` : undefined}
-          src={s.img}
+          {...responsive(s.img, '20rem')}
           alt={title}
           loading="lazy"
           className="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-110"

@@ -129,3 +129,19 @@ export const services: Service[] = [
     cutout: true,
   },
 ]
+
+/**
+ * Ulasan Google Maps (disalin apa adanya dari tab Ulasan, Des 2026; semua bintang 5).
+ * Teks yang terpotong "Lainnya" di Google tidak ditambah.
+ */
+export const googleRating = 4.9
+
+export const reviews = [
+  { name: 'Dian W.', guide: true, when: '5 bulan lalu', text: 'Udah 3 kali ke sini karena nyaman dan bersih tempatnya, enak makanannya, pelayanan ramah. Cocok buat acara kumpul sama teman atau keluarga, pokoknya recomended. Ga bosen balik lagi ke sini. Sukses marquis ..' },
+  { name: 'Fiko H.', guide: true, when: '4 bulan lalu', text: 'NASI AROMACIK REKOMENNNNNNN makanan enak, tempatnya juga nyaman bgt, ac nya dinginnnn penting. Ramah semuaaa. Kudu cobainnn' },
+  { name: 'Edwin W.', guide: true, when: '5 bulan lalu', text: 'Tempatnya nyaman, bersih. Makanannya enak2, penyajiannya cepat, pelayanannya ramah' },
+  { name: 'Shofi N.', guide: true, when: '5 bulan lalu', text: 'sukaak tempatnya nyaman, servicenya oke, makan minumnya enak2, cozyyy very recommended' },
+  { name: 'Agung C. P.', guide: false, when: '5 bulan lalu', text: 'Luar biasa menu makannya enk dan gurih bgt rasanya. Layanananya ramah baik murah senyum buat staf² nya.... Pkoknya hrs datang lagi ini sama keluarga' },
+  { name: 'Leni T.', guide: false, when: '5 bulan lalu', text: 'Tempat nya nyaman makanan nya enak enak. Poko nya recommended bgt buat nyantai/nongkrong sama temen' },
+  { name: 'Tio A. P.', guide: false, when: '3 bulan lalu', text: 'Makanannya enak dan harganya wort it, next time kesini lg' },
+]

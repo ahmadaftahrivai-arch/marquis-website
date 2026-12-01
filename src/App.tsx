@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react'
 import { Hero } from '@/components/site/Hero'
 import { Navbar } from '@/components/site/Navbar'
 import { Signature } from '@/components/site/Signature'
+import { Reviews } from '@/components/site/Reviews'
 import { Services } from '@/components/site/Services'
 import { Spaces } from '@/components/site/Spaces'
 import { Footer, Visit } from '@/components/site/Visit'
@@ -17,6 +18,7 @@ function Home() {
       <Signature />
       <Services />
       <Spaces />
+      <Reviews />
       <Visit />
     </>
   )

@@ -22,6 +22,7 @@
 | "Mau pesan meja" | Satu tombol **Reservasi → WhatsApp** dengan pesan otomatis |
 | "Ada layanan apa?" | **Layanan**: VIP Room, Romantic Dinner, Tiramisu Whole |
 | "Tempatnya kayak apa?" | **Galeri suasana** bento + lightbox (klik, geser, Esc) |
+| "Bagus nggak?" | **Ulasan**: rating 4,9 Google Maps + 7 ulasan asli yang berjalan pelan |
 | "Di mana tepatnya?" | Peta Google + tombol petunjuk arah |
 | Pengunjung di HP | **Bar aksi melayang** (Menu · Reservasi) yang muncul setelah hero, menu navigasi layar penuh |
 

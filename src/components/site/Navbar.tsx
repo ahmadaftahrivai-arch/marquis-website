@@ -8,7 +8,12 @@ import { Link, usePath } from '@/lib/router'
 import { cn } from '@/lib/utils'
 import { Logo } from './brand'
 
+/** Link aktif: Beranda di '/', Menu di '/menu' dan '/menu/...'. Anchor (/#...) tidak ditandai. */
+const isActive = (href: string, path: string) =>
+  href === '/' ? path === '/' : href === '/menu' ? path.startsWith('/menu') : false
+
 const links = [
+  { href: '/', label: 'Beranda' },
   { href: '/menu', label: 'Menu' },
   { href: '/#layanan', label: 'Layanan' },
   { href: '/#suasana', label: 'Suasana' },
@@ -46,7 +51,11 @@ export function Navbar() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="relative py-2 transition-colors hover:text-gold-soft after:absolute after:bottom-0 after:left-1/2 after:h-px after:w-0 after:-translate-x-1/2 after:bg-gold after:transition-all after:duration-300 hover:after:w-full"
+                  aria-current={isActive(l.href, path) ? 'page' : undefined}
+                  className={cn(
+                    'relative py-2 transition-colors hover:text-gold-soft after:absolute after:bottom-0 after:left-1/2 after:h-px after:-translate-x-1/2 after:bg-gold after:transition-all after:duration-300 hover:after:w-full',
+                    isActive(l.href, path) ? 'text-gold-soft after:w-full' : 'after:w-0',
+                  )}
                 >
                   {l.label}
                 </Link>
@@ -75,7 +84,12 @@ export function Navbar() {
                 <ul className="mt-10 flex flex-col gap-1">
                   {links.map((l, i) => (
                     <motion.li key={l.href} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.07 * i + 0.1 }}>
-                      <Link href={l.href} onClick={() => setOpen(false)} className="block py-2.5 font-heading text-4xl transition-colors hover:text-gold-soft">
+                      <Link
+                        href={l.href}
+                        onClick={() => setOpen(false)}
+                        aria-current={isActive(l.href, path) ? 'page' : undefined}
+                        className={cn('block py-2.5 font-heading text-4xl transition-colors hover:text-gold-soft', isActive(l.href, path) && 'text-gold-soft')}
+                      >
                         {l.label}
                       </Link>
                     </motion.li>

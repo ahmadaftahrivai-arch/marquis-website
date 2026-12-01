@@ -45,10 +45,7 @@ function Tile({ i, onOpen }: { i: number; onOpen: (i: number) => void }) {
           className="pointer-events-none absolute inset-0 z-10 origin-top bg-emerald-2"
         />
       )}
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/0 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
-      <span className="pointer-events-none absolute bottom-4 left-4 translate-y-2 font-heading text-lg text-marble opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:text-xl">
-        {g.label}
-      </span>
+      <span className="pointer-events-none absolute inset-0 ring-1 ring-gold/0 transition ring-inset group-hover:ring-gold/50 group-focus-visible:ring-gold/70 rounded-[1.25rem]" />
     </motion.button>
   )
 }
@@ -108,7 +105,6 @@ function Lightbox({ index, origin, onClose, onStep }: { index: number; origin: n
           className="max-h-[78svh] min-h-[55svh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
         />
         <figcaption className="mt-4 flex items-center gap-3 text-marble">
-          <span className="font-heading text-xl">{g.label}</span>
           <span className="font-mono text-xs text-marble/50">
             {index + 1} / {gallery.length}
           </span>

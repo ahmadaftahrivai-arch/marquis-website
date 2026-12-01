@@ -77,12 +77,35 @@ export type GalleryItem = { src: string; label: string; size?: 'big' | 'tall' | 
 
 export const gallery: GalleryItem[] = [
   { src: '/ig/view-kolam.webp', label: 'View kolam & kota', size: 'big' },
-  { src: '/ig/vip-room.webp', label: 'VIP Room', size: 'tall' },
-  { src: '/ig/booth-hijau.webp', label: 'Booth hijau' },
+  { src: '/ig/booth-hijau.webp', label: 'Booth hijau', size: 'tall' },
   { src: '/ig/signature-drinks.webp', label: 'Signature drinks' },
+  { src: '/ig/mont-blanc.webp', label: 'Mont Blanc' },
   { src: '/ig/interior-mural.webp', label: 'Mural gunung', size: 'wide' },
-  { src: '/ig/romantic-dinner.webp', label: 'Romantic dinner', size: 'tall' },
+  { src: '/ig/private-space.webp', label: 'Meja panjang', size: 'tall' },
   { src: '/ig/kolam-renang.webp', label: 'Kolam renang' },
   { src: '/ig/rooftop.webp', label: 'Area semi-outdoor', size: 'wide' },
   { src: '/ig/tiramisu.webp', label: 'Classic tiramisu' },
+]
+
+/** Layanan (terlihat dari Instagram & buku menu). `wa` = pesan pembuka WhatsApp. */
+export const services = [
+  {
+    title: 'VIP Room',
+    desc: 'Ruang privat untuk keluarga, teman, atau rekan kerja.',
+    img: '/ig/vip-room.webp',
+    wa: 'Halo Marquis, saya mau tanya soal VIP Room.',
+  },
+  {
+    title: 'Romantic Dinner',
+    desc: 'Makan malam berdua dengan meja yang ditata khusus.',
+    img: '/ig/romantic-dinner.webp',
+    wa: 'Halo Marquis, saya mau tanya paket Romantic Dinner.',
+  },
+  {
+    title: 'Tiramisu Whole',
+    desc: 'Tiramisu utuh 14 & 18 cm untuk perayaan atau hantaran.',
+    img: '/food/tiramisu-whole.webp',
+    cutout: true,
+    wa: 'Halo Marquis, saya mau pesan Tiramisu Whole.',
+  },
 ]

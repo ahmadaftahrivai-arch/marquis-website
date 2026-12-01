@@ -20,6 +20,7 @@
 | "Yang enak apa?" | **Signature**: 11 rekomendasi chef, gulir horizontal |
 | "Lagi buka nggak?" | Status **Buka/Tutup real-time** berdasarkan WIB, bukan zona waktu pengunjung |
 | "Mau pesan meja" | Satu tombol **Reservasi → WhatsApp** dengan pesan otomatis |
+| "Ada layanan apa?" | **Layanan**: VIP Room, Romantic Dinner, Tiramisu Whole, masing-masing dengan tombol tanya via WhatsApp |
 | "Tempatnya kayak apa?" | **Galeri suasana** bento + lightbox (klik, geser, Esc) |
 | "Di mana tepatnya?" | Peta Google + tombol petunjuk arah |
 | Pengunjung di HP | **Bar aksi melayang** (Menu · Reservasi) yang muncul setelah hero, menu navigasi layar penuh |

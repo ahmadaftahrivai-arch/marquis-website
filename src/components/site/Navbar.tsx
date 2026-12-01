@@ -10,7 +10,7 @@ import { Logo } from './brand'
 
 const links = [
   { href: '/menu', label: 'Menu' },
-  { href: '/#signature', label: 'Signature' },
+  { href: '/#layanan', label: 'Layanan' },
   { href: '/#suasana', label: 'Suasana' },
   { href: '/#kunjungi', label: 'Kunjungi' },
 ]

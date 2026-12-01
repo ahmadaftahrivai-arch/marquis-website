@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { MenuIcon, MessageCircleIcon, UtensilsIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -9,36 +9,15 @@ import { setLang, useLang, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { Logo } from './brand'
 
-/** Section beranda yang punya link di navbar (urut dari atas). */
-const SECTIONS = ['layanan', 'suasana', 'ulasan', 'kunjungi'] as const
-
-/** Section yang sedang terlihat: yang bagian atasnya sudah melewati 40% tinggi layar. */
-function currentSection() {
-  const line = window.innerHeight * 0.4
-  let cur = 'top'
-  for (const id of SECTIONS) {
-    const el = document.getElementById(id)
-    if (el && el.getBoundingClientRect().top <= line) cur = id
-  }
-  // di ujung halaman, tandai section terakhir
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = SECTIONS[SECTIONS.length - 1]
-  return cur
-}
-
-/** Link aktif: Menu di /menu/*; di beranda mengikuti section yang terlihat (Ulasan tak punya link: tak ada yang ditandai). */
-const isActive = (href: string, path: string, section: string) => {
-  if (href === '/menu') return path.startsWith('/menu')
-  if (path !== '/') return false
-  if (href === '/') return section === 'top'
-  return href === `/#${section}`
-}
+/** Link aktif mengikuti halaman: Menu juga aktif di /menu/<kategori>. */
+const isActive = (href: string, path: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'))
 
 const links = [
   { href: '/', label: { id: 'Beranda', en: 'Home' } },
   { href: '/menu', label: { id: 'Menu', en: 'Menu' } },
-  { href: '/#layanan', label: { id: 'Layanan', en: 'Services' } },
-  { href: '/#suasana', label: { id: 'Suasana', en: 'Ambience' } },
-  { href: '/#kunjungi', label: { id: 'Kunjungi', en: 'Visit' } },
+  { href: '/layanan', label: { id: 'Layanan', en: 'Services' } },
+  { href: '/galeri', label: { id: 'Galeri', en: 'Gallery' } },
+  { href: '/kontak', label: { id: 'Kontak', en: 'Contact' } },
 ]
 
 /** Tombol ganti bahasa ID | EN dengan penanda yang bergeser. */
@@ -69,19 +48,10 @@ export function Navbar() {
   const [showBar, setShowBar] = useState(false)
   const [open, setOpen] = useState(false)
   const path = usePath()
-  const [section, setSection] = useState('top')
   useMotionValueEvent(scrollY, 'change', (y) => {
     setScrolled(y > 30)
     setShowBar(y > window.innerHeight * 0.7)
-    if (path === '/') setSection(currentSection())
   })
-  // hitung ulang saat pindah halaman / setelah lompat ke anchor
-  useEffect(() => {
-    if (path !== '/') return
-    const id = setTimeout(() => setSection(currentSection()), 500)
-    setSection(currentSection())
-    return () => clearTimeout(id)
-  }, [path])
 
   return (
     <>
@@ -103,10 +73,10 @@ export function Navbar() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  aria-current={isActive(l.href, path, section) ? 'page' : undefined}
+                  aria-current={isActive(l.href, path) ? 'page' : undefined}
                   className={cn(
                     'relative py-2 transition-colors hover:text-gold-soft after:absolute after:bottom-0 after:left-1/2 after:h-px after:-translate-x-1/2 after:bg-gold after:transition-all after:duration-300 hover:after:w-full',
-                    isActive(l.href, path, section) ? 'text-gold-soft after:w-full' : 'after:w-0',
+                    isActive(l.href, path) ? 'text-gold-soft after:w-full' : 'after:w-0',
                   )}
                 >
                   {t(l.label)}
@@ -140,8 +110,8 @@ export function Navbar() {
                       <Link
                         href={l.href}
                         onClick={() => setOpen(false)}
-                        aria-current={isActive(l.href, path, section) ? 'page' : undefined}
-                        className={cn('block py-2.5 font-heading text-4xl transition-colors hover:text-gold-soft', isActive(l.href, path, section) && 'text-gold-soft')}
+                        aria-current={isActive(l.href, path) ? 'page' : undefined}
+                        className={cn('block py-2.5 font-heading text-4xl transition-colors hover:text-gold-soft', isActive(l.href, path) && 'text-gold-soft')}
                       >
                         {t(l.label)}
                       </Link>

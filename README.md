@@ -59,7 +59,7 @@ src/data/menu.ts   ← seluruh menu (nama, kode, harga, iced/hot, chef, pedas, f
 src/data/site.ts   ← kontak, jam buka, aturan, suasana, post Instagram
 src/data/bird.ts   ← logo burung (path SVG hasil trace)
 public/food/       ← foto menu (WebP transparan, dari PDF)
-src/pages/         ← halaman /menu (slider kategori) & /menu/:kategori
+src/pages/         ← /menu (slider kategori), /menu/:kategori, /layanan, /galeri, /kontak
 src/lib/router.tsx ← router mini (History API)
 src/lib/i18n.tsx   ← dwibahasa ID/EN (teks data memakai { id, en })
 public/gallery/    ← foto interior asli (atur lewat `gallery` di src/data/site.ts)

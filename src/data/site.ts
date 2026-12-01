@@ -120,6 +120,7 @@ export const services: Service[] = [
     desc: { id: 'Tiramisu utuh 14 & 18 cm untuk perayaan atau hantaran.', en: 'Whole 14 & 18 cm tiramisu for celebrations or gifts.' },
     img: '/food/tiramisu-whole.webp',
     cutout: true,
+    info: { id: '14 cm Rp125rb · 18 cm Rp225rb', en: '14 cm Rp125k · 18 cm Rp225k' },
   },
 ]
 

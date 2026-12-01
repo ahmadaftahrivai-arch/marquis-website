@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, MapPinIcon, MessageCircleIcon } from 'lucide-react'
+import { ArrowRightIcon, ArrowUpRightIcon, MapPinIcon, MessageCircleIcon, PhoneIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { hours, igLink, mapsEmbed, mapsUrl, openStatus, site, waLink } from '@/data/site'
 import { Bird, Logo } from './brand'
@@ -6,24 +6,28 @@ import { Link } from '@/lib/router'
 import { Reveal } from './motion'
 import { useLang, useT } from '@/lib/i18n'
 
+/** Isi halaman /kontak: alamat, jam buka, tombol, peta, dan kartu kontak. */
 export function Visit() {
   const t = useT()
   const status = openStatus(useLang())
+  const contacts = [
+    { href: waLink(), label: 'WhatsApp', value: site.phone, icon: <MessageCircleIcon className="size-5" /> },
+    { href: `tel:${site.phone.replace(/-/g, '')}`, label: t('Telepon', 'Phone'), value: site.phone, icon: <PhoneIcon className="size-5" /> },
+    { href: igLink, label: 'Instagram', value: `@${site.instagram}`, icon: <InstagramIcon /> },
+  ]
   return (
-    <section id="kunjungi" className="bg-paper py-24 sm:py-32">
+    <section className="bg-paper py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <h2 className="text-4xl font-medium text-emerald sm:text-6xl">
-            <em className="text-gold-deep">{t('Kunjungi', 'Visit')}</em> {t('kami', 'us')}
-          </h2>
-
-          <p className="mt-8 text-lg leading-relaxed text-ink/75">
+          <p className="text-[0.7rem] font-semibold tracking-[0.3em] text-gold-deep uppercase">{t('Alamat', 'Address')}</p>
+          <p className="mt-3 text-lg leading-relaxed text-ink/75">
             {site.address}
             <br />
             {site.area}
           </p>
 
-          <dl className="mt-6 max-w-xs space-y-1.5">
+          <p className="mt-8 text-[0.7rem] font-semibold tracking-[0.3em] text-gold-deep uppercase">{t('Jam buka', 'Opening hours')}</p>
+          <dl className="mt-3 max-w-xs space-y-1.5">
             {hours.map((h, i) => (
               <div key={h.label.id} className={`flex justify-between ${i === status.rowIndex ? 'font-semibold text-emerald' : 'text-ink/60'}`}>
                 <dt>{t(h.label)}</dt>
@@ -38,7 +42,7 @@ export function Visit() {
             {status.short}
           </p>
 
-          <div id="reservasi" className="mt-10 flex scroll-mt-28 flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap gap-3">
             <Button
               nativeButton={false}
               render={<a href={waLink(t('Halo Marquis, saya mau reservasi meja.', 'Hi Marquis, I would like to book a table.'))} target="_blank" rel="noreferrer" />}
@@ -69,6 +73,65 @@ export function Visit() {
           </div>
         </Reveal>
       </div>
+
+      <div className="mx-auto mt-16 grid max-w-6xl gap-4 px-4 sm:grid-cols-3 sm:px-6">
+        {contacts.map((c, i) => (
+          <Reveal key={c.label} delay={i * 0.06}>
+            <a
+              href={c.href}
+              target={c.href.startsWith('tel:') ? undefined : '_blank'}
+              rel="noreferrer"
+              className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-white/60 p-5 transition-colors hover:border-gold/60 hover:bg-white"
+            >
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-emerald text-gold-soft transition-transform group-hover:scale-110">{c.icon}</span>
+              <span className="min-w-0">
+                <span className="block text-xs text-ink/50">{c.label}</span>
+                <span className="block truncate font-medium text-emerald">{c.value}</span>
+              </span>
+              <ArrowUpRightIcon className="ml-auto size-4 shrink-0 text-ink/30 transition-colors group-hover:text-gold-deep" />
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** Band ringkas di beranda yang mengarah ke /kontak. */
+export function VisitBand() {
+  const t = useT()
+  const status = openStatus(useLang())
+  return (
+    <section className="bg-paper py-24 sm:py-28">
+      <Reveal className="mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6">
+        <h2 className="text-4xl font-medium text-emerald sm:text-6xl">
+          <em className="text-gold-deep">{t('Kunjungi', 'Visit')}</em> {t('kami', 'us')}
+        </h2>
+        <p className="mt-6 text-lg leading-relaxed text-ink/70">
+          {site.address}, {site.area}
+        </p>
+        <p className="mt-3 inline-flex items-center gap-2 text-sm text-ink/70">
+          <span className={`size-2 rounded-full ${status.isOpen ? 'bg-emerald-500' : 'bg-ink/30'}`} />
+          {status.text}
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button
+            nativeButton={false}
+            render={<a href={waLink(t('Halo Marquis, saya mau reservasi meja.', 'Hi Marquis, I would like to book a table.'))} target="_blank" rel="noreferrer" />}
+            className="h-12 rounded-full bg-emerald px-6 text-base font-semibold text-gold-soft hover:bg-emerald-2"
+          >
+            <MessageCircleIcon /> {t('Reservasi', 'Book a table')}
+          </Button>
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={<Link href="/kontak" />}
+            className="group h-12 rounded-full border-ink/20 bg-transparent px-6 text-base"
+          >
+            {t('Kontak & peta', 'Contact & map')} <ArrowRightIcon className="transition-transform group-hover:translate-x-1" />
+          </Button>
+        </div>
+      </Reveal>
     </section>
   )
 }
@@ -76,9 +139,9 @@ export function Visit() {
 const footerNav = [
   { href: '/', label: { id: 'Beranda', en: 'Home' } },
   { href: '/menu', label: { id: 'Menu', en: 'Menu' } },
-  { href: '/#layanan', label: { id: 'Layanan', en: 'Services' } },
-  { href: '/#suasana', label: { id: 'Suasana', en: 'Ambience' } },
-  { href: '/#kunjungi', label: { id: 'Kunjungi', en: 'Visit' } },
+  { href: '/layanan', label: { id: 'Layanan', en: 'Services' } },
+  { href: '/galeri', label: { id: 'Galeri', en: 'Gallery' } },
+  { href: '/kontak', label: { id: 'Kontak', en: 'Contact' } },
 ]
 
 function FooterTitle({ children }: { children: string }) {

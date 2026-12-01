@@ -1,13 +1,14 @@
 import { useCallback, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ImagesIcon } from 'lucide-react'
+import { ArrowRightIcon, ImagesIcon } from 'lucide-react'
+import { Link } from '@/lib/router'
 import { services, type Service } from '@/data/site'
 import { Eyebrow } from './brand'
 import { Lightbox } from './Lightbox'
 import { Reveal, staggerChild, staggerParent } from './motion'
 import { useT } from '@/lib/i18n'
 
-function Arch({ s, onOpen }: { s: Service; onOpen?: () => void }) {
+export function Arch({ s, onOpen }: { s: Service; onOpen?: () => void }) {
   const t = useT()
   const title = t(s.title)
   const inner = (
@@ -78,6 +79,16 @@ export function Services() {
             </motion.li>
           ))}
         </motion.ul>
+
+        <Reveal className="mt-14 flex justify-center">
+          <Link
+            href="/layanan"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-emerald/25 px-5 py-2.5 text-sm font-medium text-emerald transition-colors hover:border-emerald hover:bg-emerald hover:text-gold-soft"
+          >
+            {t('Detail layanan', 'Service details')}
+            <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
       </div>
 
       <AnimatePresence>

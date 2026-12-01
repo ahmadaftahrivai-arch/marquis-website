@@ -4,11 +4,14 @@ import { Navbar } from '@/components/site/Navbar'
 import { Signature } from '@/components/site/Signature'
 import { Reviews } from '@/components/site/Reviews'
 import { Services } from '@/components/site/Services'
-import { Spaces } from '@/components/site/Spaces'
-import { Footer, Visit } from '@/components/site/Visit'
+import { GalleryPreview } from '@/components/site/Spaces'
+import { Footer, VisitBand } from '@/components/site/Visit'
 import { useTitle, usePath } from '@/lib/router'
 import { CategoryPage } from '@/pages/CategoryPage'
+import { ContactPage } from '@/pages/ContactPage'
+import { GalleryPage } from '@/pages/GalleryPage'
 import { MenuHero } from '@/pages/MenuHero'
+import { ServicesPage } from '@/pages/ServicesPage'
 
 function Home() {
   useTitle('Marquis Coffee & Eatery · Sumber, Cirebon')
@@ -17,9 +20,9 @@ function Home() {
       <Hero />
       <Signature />
       <Services />
-      <Spaces />
+      <GalleryPreview />
       <Reviews />
-      <Visit />
+      <VisitBand />
     </>
   )
 }
@@ -27,7 +30,8 @@ function Home() {
 export default function App() {
   const path = usePath().replace(/\/+$/, '') || '/'
   const cat = path.match(/^\/menu\/([\w-]+)$/)?.[1]
-  const page = path === '/menu' ? 'menu' : cat ? 'category' : 'home'
+  const pages: Record<string, string> = { '/menu': 'menu', '/layanan': 'services', '/galeri': 'gallery', '/kontak': 'contact' }
+  const page = pages[path] ?? (cat ? 'category' : 'home')
 
   return (
     <MotionConfig reducedMotion="user">
@@ -36,6 +40,9 @@ export default function App() {
         {page === 'home' && <Home />}
         {page === 'menu' && <MenuHero />}
         {page === 'category' && <CategoryPage key={cat} id={cat!} />}
+        {page === 'services' && <ServicesPage />}
+        {page === 'gallery' && <GalleryPage />}
+        {page === 'contact' && <ContactPage />}
       </main>
       {page !== 'menu' && <Footer />}
     </MotionConfig>

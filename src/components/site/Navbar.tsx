@@ -4,14 +4,15 @@ import { MenuIcon, MessageCircleIcon, UtensilsIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { site, waLink } from '@/data/site'
+import { Link, usePath } from '@/lib/router'
 import { cn } from '@/lib/utils'
 import { Logo } from './brand'
 
 const links = [
-  { href: '#signature', label: 'Signature' },
-  { href: '#menu', label: 'Menu' },
-  { href: '#suasana', label: 'Suasana' },
-  { href: '#kunjungi', label: 'Kunjungi' },
+  { href: '/menu', label: 'Menu' },
+  { href: '/#signature', label: 'Signature' },
+  { href: '/#suasana', label: 'Suasana' },
+  { href: '/#kunjungi', label: 'Kunjungi' },
 ]
 
 export function Navbar() {
@@ -19,6 +20,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [showBar, setShowBar] = useState(false)
   const [open, setOpen] = useState(false)
+  const path = usePath()
   useMotionValueEvent(scrollY, 'change', (y) => {
     setScrolled(y > 30)
     setShowBar(y > window.innerHeight * 0.7)
@@ -36,18 +38,18 @@ export function Navbar() {
         )}
       >
         <nav className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6" aria-label="Utama">
-          <a href="#top" aria-label="Marquis, kembali ke atas">
+          <Link href="/" aria-label="Marquis, ke beranda">
             <Logo />
-          </a>
+          </Link>
           <ul className="hidden items-center gap-9 text-sm text-marble/75 md:flex">
             {links.map((l) => (
               <li key={l.href}>
-                <a
+                <Link
                   href={l.href}
                   className="relative py-2 transition-colors hover:text-gold-soft after:absolute after:bottom-0 after:left-1/2 after:h-px after:w-0 after:-translate-x-1/2 after:bg-gold after:transition-all after:duration-300 hover:after:w-full"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -71,11 +73,11 @@ export function Navbar() {
                 <SheetTitle className="sr-only">Navigasi</SheetTitle>
                 <Logo />
                 <ul className="mt-10 flex flex-col gap-1">
-                  {[...links, { href: '#reservasi', label: 'Reservasi' }].map((l, i) => (
+                  {links.map((l, i) => (
                     <motion.li key={l.href} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.07 * i + 0.1 }}>
-                      <a href={l.href} onClick={() => setOpen(false)} className="block py-2.5 font-heading text-4xl transition-colors hover:text-gold-soft">
+                      <Link href={l.href} onClick={() => setOpen(false)} className="block py-2.5 font-heading text-4xl transition-colors hover:text-gold-soft">
                         {l.label}
-                      </a>
+                      </Link>
                     </motion.li>
                   ))}
                 </ul>
@@ -91,7 +93,7 @@ export function Navbar() {
 
       {/* bar aksi cepat di HP: jempol langsung sampai */}
       <AnimatePresence>
-        {showBar && (
+        {showBar && path !== '/menu' && (
           <motion.div
             initial={{ y: 100 }}
             animate={{ y: 0 }}
@@ -100,9 +102,9 @@ export function Navbar() {
             className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-2 gap-2 rounded-2xl border border-gold/25 bg-forest/90 p-2 shadow-2xl shadow-black/40 backdrop-blur-xl md:hidden"
             style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
           >
-            <a href="#menu" className="flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-medium text-marble active:bg-white/10">
+            <Link href="/menu" className="flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-medium text-marble active:bg-white/10">
               <UtensilsIcon className="size-4 text-gold" /> Menu
-            </a>
+            </Link>
             <a
               href={waLink('Halo Marquis, saya mau reservasi meja.')}
               target="_blank"

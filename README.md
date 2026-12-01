@@ -16,7 +16,7 @@
 ### Solusi
 | Kebutuhan tamu | Jawaban di website |
 |---|---|
-| "Ada menu apa? Harganya berapa?" | **Menu digital**: 108 item, 8 kategori, pencarian instan (tekan `/`), filter *Chef* & *Pedas* |
+| "Ada menu apa? Harganya berapa?" | Halaman **/menu**: slider kategori layar penuh (geser, panah, atau keyboard ←/→), lalu **/menu/nusantara** dst. berisi 108 item |
 | "Yang enak apa?" | **Signature**: 11 rekomendasi chef, gulir horizontal |
 | "Lagi buka nggak?" | Status **Buka/Tutup real-time** berdasarkan WIB, bukan zona waktu pengunjung |
 | "Mau pesan meja" | Satu tombol **Reservasi → WhatsApp** dengan pesan otomatis |
@@ -36,7 +36,7 @@ Diturunkan langsung dari buku menu: **hijau zamrud** `#0b4434`, **emas** `#d9a44
 - Semua animasi menghormati **`prefers-reduced-motion`**.
 
 ### Aksesibilitas & performa
-- `lang="id"`, link "Langsung ke menu" untuk keyboard, `role="tablist"`/`aria-selected`, `aria-pressed` di filter, `aria-live` di hasil pencarian, harga dibacakan "Rp38.000".
+- `lang="id"`, slider bisa dipakai dengan keyboard, tombol berlabel, harga dibacakan "Rp38.000".
 - Foto menu dari PDF diekstrak dengan latar transparan, dipangkas, dan dikompres ke **WebP** (rata-rata 30 KB per foto), dimuat *lazy*.
 
 ---
@@ -55,7 +55,9 @@ npm run build    # hasil statis di dist/
 src/data/menu.ts   ← seluruh menu (nama, kode, harga, iced/hot, chef, pedas, foto)
 src/data/site.ts   ← kontak, jam buka, aturan, suasana, post Instagram
 src/data/bird.ts   ← logo burung (path SVG hasil trace)
-public/menu/       ← foto menu (WebP transparan, dari PDF)
+public/food/       ← foto menu (WebP transparan, dari PDF)
+src/pages/         ← halaman /menu (slider kategori) & /menu/:kategori
+src/lib/router.tsx ← router mini (History API)
 public/ig/         ← potongan post Instagram (dari rekaman layar)
 ```
 

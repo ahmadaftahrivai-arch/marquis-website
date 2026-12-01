@@ -72,34 +72,34 @@ export const spaces = [
   {
     title: 'View kolam & kota',
     desc: 'Duduk di lantai dua, menghadap kolam renang dan langit Sumber.',
-    img: 'ig/view-kolam.webp',
+    img: '/ig/view-kolam.webp',
   },
   {
     title: 'VIP Room',
     desc: 'Ruang privat untuk kumpul keluarga, teman, atau rekan kerja.',
-    img: 'ig/vip-room.webp',
+    img: '/ig/vip-room.webp',
   },
   {
     title: 'Romantic Dinner',
     desc: 'Paket makan malam berdua dengan meja yang ditata khusus.',
-    img: 'ig/romantic-dinner.webp',
+    img: '/ig/romantic-dinner.webp',
   },
   {
     title: 'Booth hijau yang cozy',
     desc: 'Jendela melengkung, mural gunung, dan sofa hijau zamrud.',
-    img: 'ig/booth-hijau.webp',
+    img: '/ig/booth-hijau.webp',
   },
 ]
 
 export const igPosts = [
-  { img: 'ig/kolam-renang.webp', alt: 'Kolam renang dilihat dari Marquis' },
-  { img: 'ig/mont-blanc.webp', alt: 'Try our Mont Blanc' },
-  { img: 'ig/private-space.webp', alt: 'Meja panjang untuk acara privat' },
-  { img: 'ig/tiramisu.webp', alt: 'Tiramisu disiram saus' },
-  { img: 'ig/nusantara.webp', alt: 'Menu Nusantara Marquis' },
-  { img: 'ig/signature-drinks.webp', alt: 'Marquis signature drinks' },
-  { img: 'ig/interior-mural.webp', alt: 'Interior dengan mural gunung' },
-  { img: 'ig/pov-steak.webp', alt: 'Grilled chicken steak' },
-  { img: 'ig/rooftop.webp', alt: 'Area duduk semi-outdoor' },
-  { img: 'ig/best-seller.webp', alt: 'Best seller menu' },
+  { img: '/ig/kolam-renang.webp', alt: 'Kolam renang dilihat dari Marquis' },
+  { img: '/ig/mont-blanc.webp', alt: 'Try our Mont Blanc' },
+  { img: '/ig/private-space.webp', alt: 'Meja panjang untuk acara privat' },
+  { img: '/ig/tiramisu.webp', alt: 'Tiramisu disiram saus' },
+  { img: '/ig/nusantara.webp', alt: 'Menu Nusantara Marquis' },
+  { img: '/ig/signature-drinks.webp', alt: 'Marquis signature drinks' },
+  { img: '/ig/interior-mural.webp', alt: 'Interior dengan mural gunung' },
+  { img: '/ig/pov-steak.webp', alt: 'Grilled chicken steak' },
+  { img: '/ig/rooftop.webp', alt: 'Area duduk semi-outdoor' },
+  { img: '/ig/best-seller.webp', alt: 'Best seller menu' },
 ]

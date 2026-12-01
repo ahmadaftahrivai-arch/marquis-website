@@ -12,6 +12,7 @@ import { splitText, createTimeline, stagger } from 'animejs'
 import { ArrowRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { openStatus, waLink } from '@/data/site'
+import { Link } from '@/lib/router'
 import { Bird, DrawnBird, Eyebrow } from './brand'
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -130,7 +131,7 @@ export function Hero() {
             <Button
               size="lg"
               nativeButton={false}
-              render={<a href="#menu" />}
+              render={<Link href="/menu" />}
               className="group h-12 rounded-full bg-gold px-6 text-base font-semibold text-forest hover:bg-gold-soft"
             >
               Lihat menu
@@ -183,11 +184,11 @@ export function Hero() {
             transition={{ duration: 1.6, ease, delay: 0.35 }}
             className="absolute inset-[15%] rounded-full border border-gold/15 bg-[radial-gradient(circle,rgb(217_164_65/0.12),transparent_70%)]"
           />
-          <Plate src="menu/iga-sapi-bakar.webp" alt="Iga Sapi Bakar" className="inset-[17%]" mx={mx} my={my} depth={10} delay={0.4} spin={90} />
-          <Plate src="menu/classic-tiramisu.webp" alt="Classic Tiramisu" className="top-[2%] left-[0%] w-[36%]" mx={mx} my={my} depth={-22} delay={0.7} />
-          <Plate src="menu/mont-blanc.webp" alt="Mont Blanc" className="top-[0%] right-[6%] w-[19%]" mx={mx} my={my} depth={28} delay={0.85} />
-          <Plate src="menu/marquis-soto-betawi.webp" alt="Marquis Soto Betawi" className="right-[-2%] bottom-[6%] w-[38%]" mx={mx} my={my} depth={-16} delay={1} />
-          <Plate src="menu/ube-matcha-latte.webp" alt="Ube Matcha Latte" className="bottom-[2%] left-[8%] w-[17%]" mx={mx} my={my} depth={34} delay={1.15} />
+          <Plate src="/food/iga-sapi-bakar.webp" alt="Iga Sapi Bakar" className="inset-[17%]" mx={mx} my={my} depth={10} delay={0.4} spin={90} />
+          <Plate src="/food/classic-tiramisu.webp" alt="Classic Tiramisu" className="top-[2%] left-[0%] w-[36%]" mx={mx} my={my} depth={-22} delay={0.7} />
+          <Plate src="/food/mont-blanc.webp" alt="Mont Blanc" className="top-[0%] right-[6%] w-[19%]" mx={mx} my={my} depth={28} delay={0.85} />
+          <Plate src="/food/marquis-soto-betawi.webp" alt="Marquis Soto Betawi" className="right-[-2%] bottom-[6%] w-[38%]" mx={mx} my={my} depth={-16} delay={1} />
+          <Plate src="/food/ube-matcha-latte.webp" alt="Ube Matcha Latte" className="bottom-[2%] left-[8%] w-[17%]" mx={mx} my={my} depth={34} delay={1.15} />
 
         </motion.div>
       </div>

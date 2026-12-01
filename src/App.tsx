@@ -1,26 +1,39 @@
 import { MotionConfig } from 'motion/react'
 import { Hero } from '@/components/site/Hero'
-import { MenuSection } from '@/components/site/MenuSection'
 import { Navbar } from '@/components/site/Navbar'
 import { Signature } from '@/components/site/Signature'
 import { Spaces } from '@/components/site/Spaces'
 import { Footer, Visit } from '@/components/site/Visit'
+import { useTitle, usePath } from '@/lib/router'
+import { CategoryPage } from '@/pages/CategoryPage'
+import { MenuHero } from '@/pages/MenuHero'
+
+function Home() {
+  useTitle('Marquis Coffee & Eatery · Sumber, Cirebon')
+  return (
+    <>
+      <Hero />
+      <Signature />
+      <Spaces />
+      <Visit />
+    </>
+  )
+}
 
 export default function App() {
+  const path = usePath().replace(/\/+$/, '') || '/'
+  const cat = path.match(/^\/menu\/([\w-]+)$/)?.[1]
+  const page = path === '/menu' ? 'menu' : cat ? 'category' : 'home'
+
   return (
     <MotionConfig reducedMotion="user">
-      <a href="#menu" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-forest">
-        Langsung ke menu
-      </a>
       <Navbar />
       <main>
-        <Hero />
-        <Signature />
-        <MenuSection />
-        <Spaces />
-        <Visit />
+        {page === 'home' && <Home />}
+        {page === 'menu' && <MenuHero />}
+        {page === 'category' && <CategoryPage key={cat} id={cat!} />}
       </main>
-      <Footer />
+      {page !== 'menu' && <Footer />}
     </MotionConfig>
   )
 }

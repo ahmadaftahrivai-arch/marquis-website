@@ -32,7 +32,7 @@ export type Category = {
   groups: Group[]
 }
 
-const img = (slug: string) => `menu/${slug}.webp`
+const img = (slug: string) => `/food/${slug}.webp`
 
 export const categories: Category[] = [
   {

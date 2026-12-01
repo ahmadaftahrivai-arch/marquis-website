@@ -20,7 +20,7 @@
 | "Yang enak apa?" | **Signature**: 11 rekomendasi chef, gulir horizontal |
 | "Lagi buka nggak?" | Status **Buka/Tutup real-time** berdasarkan WIB, bukan zona waktu pengunjung |
 | "Mau pesan meja" | Satu tombol **Reservasi → WhatsApp** dengan pesan otomatis |
-| "Tempatnya kayak apa?" | **Suasana** + pita feed Instagram |
+| "Tempatnya kayak apa?" | **Galeri suasana** bento + lightbox (klik, geser, Esc) |
 | "Di mana tepatnya?" | Peta Google + tombol petunjuk arah |
 | Pengunjung di HP | **Bar aksi melayang** (Menu · Reservasi) yang muncul setelah hero, menu navigasi layar penuh |
 
@@ -58,7 +58,7 @@ src/data/bird.ts   ← logo burung (path SVG hasil trace)
 public/food/       ← foto menu (WebP transparan, dari PDF)
 src/pages/         ← halaman /menu (slider kategori) & /menu/:kategori
 src/lib/router.tsx ← router mini (History API)
-public/ig/         ← potongan post Instagram (dari rekaman layar)
+public/ig/         ← potongan post Instagram (sementara, ganti lewat `gallery` di src/data/site.ts)
 ```
 
 ## Catatan untuk versi produksi

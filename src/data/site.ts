@@ -67,39 +67,22 @@ export const rules = [
   { title: 'Saling menghargai', desc: 'Marquis milik bersama. Jaga kenyamanan sesama pengunjung.' },
 ]
 
-/** Hal yang terlihat dari feed Instagram Marquis. */
-export const spaces = [
-  {
-    title: 'View kolam & kota',
-    desc: 'Duduk di lantai dua, menghadap kolam renang dan langit Sumber.',
-    img: '/ig/view-kolam.webp',
-  },
-  {
-    title: 'VIP Room',
-    desc: 'Ruang privat untuk kumpul keluarga, teman, atau rekan kerja.',
-    img: '/ig/vip-room.webp',
-  },
-  {
-    title: 'Romantic Dinner',
-    desc: 'Paket makan malam berdua dengan meja yang ditata khusus.',
-    img: '/ig/romantic-dinner.webp',
-  },
-  {
-    title: 'Booth hijau yang cozy',
-    desc: 'Jendela melengkung, mural gunung, dan sofa hijau zamrud.',
-    img: '/ig/booth-hijau.webp',
-  },
-]
+/**
+ * Galeri suasana. Untuk mengganti foto: taruh file baru di /public/gallery/
+ * (disarankan JPG/WebP, sisi panjang ±1600 px) lalu ubah `src` di sini.
+ * `size`: 'big' = 2x2, 'tall' = 1x2, 'wide' = 2x1, kosong = 1x1.
+ * Sementara masih memakai potongan post Instagram (resolusi rendah).
+ */
+export type GalleryItem = { src: string; label: string; size?: 'big' | 'tall' | 'wide' }
 
-export const igPosts = [
-  { img: '/ig/kolam-renang.webp', alt: 'Kolam renang dilihat dari Marquis' },
-  { img: '/ig/mont-blanc.webp', alt: 'Try our Mont Blanc' },
-  { img: '/ig/private-space.webp', alt: 'Meja panjang untuk acara privat' },
-  { img: '/ig/tiramisu.webp', alt: 'Tiramisu disiram saus' },
-  { img: '/ig/nusantara.webp', alt: 'Menu Nusantara Marquis' },
-  { img: '/ig/signature-drinks.webp', alt: 'Marquis signature drinks' },
-  { img: '/ig/interior-mural.webp', alt: 'Interior dengan mural gunung' },
-  { img: '/ig/pov-steak.webp', alt: 'Grilled chicken steak' },
-  { img: '/ig/rooftop.webp', alt: 'Area duduk semi-outdoor' },
-  { img: '/ig/best-seller.webp', alt: 'Best seller menu' },
+export const gallery: GalleryItem[] = [
+  { src: '/ig/view-kolam.webp', label: 'View kolam & kota', size: 'big' },
+  { src: '/ig/vip-room.webp', label: 'VIP Room', size: 'tall' },
+  { src: '/ig/booth-hijau.webp', label: 'Booth hijau' },
+  { src: '/ig/signature-drinks.webp', label: 'Signature drinks' },
+  { src: '/ig/interior-mural.webp', label: 'Mural gunung', size: 'wide' },
+  { src: '/ig/romantic-dinner.webp', label: 'Romantic dinner', size: 'tall' },
+  { src: '/ig/kolam-renang.webp', label: 'Kolam renang' },
+  { src: '/ig/rooftop.webp', label: 'Area semi-outdoor', size: 'wide' },
+  { src: '/ig/tiramisu.webp', label: 'Classic tiramisu' },
 ]

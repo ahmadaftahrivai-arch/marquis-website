@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, XIcon } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { ArrowUpRightIcon } from 'lucide-react'
 import { gallery, igLink, site } from '@/data/site'
 import { cn } from '@/lib/utils'
+import { Lightbox } from './Lightbox'
 import { Reveal } from './motion'
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -50,94 +51,6 @@ function Tile({ i, onOpen }: { i: number; onOpen: (i: number) => void }) {
   )
 }
 
-function Lightbox({ index, origin, onClose, onStep }: { index: number; origin: number; onClose: () => void; onStep: (d: number) => void }) {
-  const g = gallery[index]
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') onStep(1)
-      if (e.key === 'ArrowLeft') onStep(-1)
-    }
-    window.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
-    }
-  }, [onClose, onStep])
-
-  const onDragEnd = (_: unknown, info: PanInfo) => {
-    if (info.offset.y > 120) onClose()
-    else if (info.offset.x < -60) onStep(1)
-    else if (info.offset.x > 60) onStep(-1)
-  }
-
-  return (
-    <motion.div
-      role="dialog"
-      aria-modal="true"
-      aria-label={g.label}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-forest/95 p-4 backdrop-blur-md sm:p-10"
-      onClick={onClose}
-    >
-      <motion.figure
-        drag
-        dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-        dragElastic={0.25}
-        onDragEnd={onDragEnd}
-        onClick={(e) => e.stopPropagation()}
-        className="flex max-h-full flex-col items-center"
-      >
-        <motion.img
-          // hanya foto yang pertama dibuka yang "terbang" dari galeri; sisanya crossfade
-          layoutId={index === origin ? `gal-${index}` : undefined}
-          key={index}
-          src={g.src}
-          alt={g.label}
-          draggable={false}
-          initial={index === origin ? undefined : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, ease }}
-          className="max-h-[78svh] min-h-[55svh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
-        />
-        <figcaption className="mt-4 flex items-center gap-3 text-marble">
-          <span className="font-mono text-xs text-marble/50">
-            {index + 1} / {gallery.length}
-          </span>
-        </figcaption>
-      </motion.figure>
-
-      <button onClick={onClose} aria-label="Tutup" className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-full border border-marble/25 text-marble hover:border-gold hover:text-gold">
-        <XIcon className="size-5" />
-      </button>
-      <button
-        onClick={(e) => {
-          e.stopPropagation()
-          onStep(-1)
-        }}
-        aria-label="Foto sebelumnya"
-        className="absolute bottom-6 left-1/2 flex size-11 -translate-x-[120%] items-center justify-center rounded-full border border-marble/25 text-marble hover:border-gold hover:text-gold sm:top-1/2 sm:bottom-auto sm:left-6 sm:translate-x-0 sm:-translate-y-1/2"
-      >
-        <ArrowLeftIcon className="size-5" />
-      </button>
-      <button
-        onClick={(e) => {
-          e.stopPropagation()
-          onStep(1)
-        }}
-        aria-label="Foto berikutnya"
-        className="absolute right-1/2 bottom-6 flex size-11 translate-x-[120%] items-center justify-center rounded-full border border-marble/25 text-marble hover:border-gold hover:text-gold sm:top-1/2 sm:right-6 sm:bottom-auto sm:translate-x-0 sm:-translate-y-1/2"
-      >
-        <ArrowRightIcon className="size-5" />
-      </button>
-    </motion.div>
-  )
-}
-
 export function Spaces() {
   const [open, setOpen] = useState<number | null>(null)
   const [origin, setOrigin] = useState(0)
@@ -173,7 +86,7 @@ export function Spaces() {
         </div>
       </div>
 
-      <AnimatePresence>{open !== null && <Lightbox index={open} origin={origin} onClose={close} onStep={step} />}</AnimatePresence>
+      <AnimatePresence>{open !== null && <Lightbox items={gallery} layoutPrefix="gal" index={open} origin={origin} onClose={close} onStep={step} />}</AnimatePresence>
     </section>
   )
 }

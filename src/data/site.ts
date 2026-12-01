@@ -88,11 +88,27 @@ export const gallery: GalleryItem[] = [
 ]
 
 /** Layanan (terlihat dari Instagram & buku menu). */
-export const services = [
+export type Service = {
+  title: string
+  desc: string
+  img: string
+  cutout?: boolean
+  info?: string
+  photos?: { src: string; label: string }[]
+}
+
+export const services: Service[] = [
   {
     title: 'VIP Room',
     desc: 'Ruang privat untuk keluarga, teman, atau rekan kerja.',
-    img: '/ig/vip-room.webp',
+    img: '/vip/vip-room.webp',
+    info: '10–30 pax · mulai Rp500rb / 3 jam',
+    photos: [
+      { src: '/vip/poster-intro.webp', label: 'VIP Room Marquis' },
+      { src: '/vip/poster-vip-1.webp', label: 'VIP Room 1 · 10–12 pax · min. order Rp500rb / 3 jam' },
+      { src: '/vip/poster-vip-2.webp', label: 'VIP Room 2 · 10–12 pax · min. order Rp500rb / 3 jam' },
+      { src: '/vip/poster-vip-1-2.webp', label: 'VIP Room 1 & 2 digabung · 25–30 pax · min. order Rp1jt / 3 jam' },
+    ],
   },
   {
     title: 'Romantic Dinner',

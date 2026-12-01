@@ -1,7 +1,8 @@
-import { ArrowUpRightIcon, MessageCircleIcon } from 'lucide-react'
+import { ArrowUpRightIcon, MapPinIcon, MessageCircleIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { hours, igLink, mapsEmbed, mapsUrl, openStatus, site, waLink } from '@/data/site'
 import { Bird, Logo } from './brand'
+import { Link } from '@/lib/router'
 import { Reveal } from './motion'
 
 export function Visit() {
@@ -70,25 +71,120 @@ export function Visit() {
   )
 }
 
+const footerNav = [
+  { href: '/', label: 'Beranda' },
+  { href: '/menu', label: 'Menu' },
+  { href: '/#layanan', label: 'Layanan' },
+  { href: '/#suasana', label: 'Suasana' },
+  { href: '/#kunjungi', label: 'Kunjungi' },
+]
+
+function FooterTitle({ children }: { children: string }) {
+  return <p className="mb-4 text-[0.7rem] font-semibold tracking-[0.28em] text-gold-soft uppercase">{children}</p>
+}
+
 export function Footer() {
+  const year = new Date().getFullYear()
+  const link = 'transition-colors hover:text-gold-soft'
   return (
-    <footer className="relative overflow-hidden bg-forest pt-16 pb-28 text-marble md:pb-12">
+    <footer className="relative overflow-hidden bg-forest pt-20 pb-28 text-marble md:pb-10">
       <Bird className="pointer-events-none absolute -right-24 -bottom-24 w-[32rem] text-gold/[0.06]" />
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <Logo />
-        <div className="flex gap-6 text-sm text-marble/70">
-          <a className="hover:text-gold-soft" href={waLink()} target="_blank" rel="noreferrer">
-            WhatsApp
-          </a>
-          <a className="hover:text-gold-soft" href={igLink} target="_blank" rel="noreferrer">
-            Instagram
-          </a>
-          <a className="hover:text-gold-soft" href={mapsUrl} target="_blank" rel="noreferrer">
-            Maps
-          </a>
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-8">
+          <div className="col-span-2 md:col-span-1">
+            <Logo />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-marble/60">
+              Tempat semua orang datang, berkumpul, dan merayakan hari spesial.
+            </p>
+            <div className="mt-6 flex gap-2">
+              {[
+                { href: waLink(), label: 'WhatsApp', icon: <MessageCircleIcon className="size-4" /> },
+                { href: igLink, label: 'Instagram', icon: <InstagramIcon /> },
+                { href: mapsUrl, label: 'Google Maps', icon: <MapPinIcon className="size-4" /> },
+              ].map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  className="flex size-10 items-center justify-center rounded-full border border-marble/15 text-marble/80 transition-colors hover:border-gold hover:bg-gold hover:text-forest"
+                >
+                  {s.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <nav aria-label="Footer">
+            <FooterTitle>Jelajahi</FooterTitle>
+            <ul className="space-y-2.5 text-sm text-marble/70">
+              {footerNav.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={link}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <FooterTitle>Jam buka</FooterTitle>
+            <dl className="space-y-2.5 text-sm text-marble/70">
+              {hours.map((h) => (
+                <div key={h.label}>
+                  <dt>{h.label}</dt>
+                  <dd className="text-marble tabular-nums">
+                    {String(h.open).padStart(2, '0')}.00 – {h.close}.00
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="col-span-2 md:col-span-1">
+            <FooterTitle>Kontak</FooterTitle>
+            <ul className="space-y-2.5 text-sm text-marble/70">
+              <li>
+                <a className={link} href={waLink()} target="_blank" rel="noreferrer">
+                  {site.phone}
+                </a>
+              </li>
+              <li>
+                <a className={link} href={igLink} target="_blank" rel="noreferrer">
+                  @{site.instagram}
+                </a>
+              </li>
+              <li>
+                <a className={`${link} leading-relaxed`} href={mapsUrl} target="_blank" rel="noreferrer">
+                  {site.address}
+                  <br />
+                  {site.area}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col gap-2 border-t border-marble/10 pt-6 text-xs text-marble/40 sm:flex-row sm:justify-between">
+          <p>
+            © {year} {site.full}
+          </p>
+          <p>Konsep portofolio · bukan situs resmi Marquis</p>
         </div>
       </div>
-      <p className="relative mx-auto mt-12 max-w-6xl px-4 text-xs text-marble/40 sm:px-6">Konsep portofolio · bukan situs resmi Marquis</p>
     </footer>
+  )
+}
+
+/** Ikon Instagram sederhana (lucide tidak lagi menyertakan logo merek). */
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
   )
 }

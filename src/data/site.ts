@@ -113,7 +113,14 @@ export const services: Service[] = [
   {
     title: 'Romantic Dinner',
     desc: 'Makan malam berdua dengan meja yang ditata khusus.',
-    img: '/ig/romantic-dinner.webp',
+    img: '/romantic/romantic-dinner.webp',
+    info: '3 paket · mulai Rp325rb / 2 orang',
+    photos: [
+      { src: '/romantic/poster-intro.webp', label: 'Romantic Dinner Package' },
+      { src: '/romantic/poster-count.webp', label: 'Count Package · Rp325rb / 2 orang' },
+      { src: '/romantic/poster-earl.webp', label: 'Earl Package · Rp325rb / 2 orang' },
+      { src: '/romantic/poster-duke.webp', label: 'Duke Package · Rp350rb / 2 orang' },
+    ],
   },
   {
     title: 'Tiramisu Whole',

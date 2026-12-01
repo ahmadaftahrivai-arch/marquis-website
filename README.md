@@ -59,11 +59,11 @@ src/data/bird.ts   ← logo burung (path SVG hasil trace)
 public/food/       ← foto menu (WebP transparan, dari PDF)
 src/pages/         ← halaman /menu (slider kategori) & /menu/:kategori
 src/lib/router.tsx ← router mini (History API)
-public/ig/         ← potongan post Instagram (sementara, ganti lewat `gallery` di src/data/site.ts)
+public/gallery/    ← foto interior asli (atur lewat `gallery` di src/data/site.ts)
+public/vip/, public/romantic/ ← foto public/ig/         ← potongan post Instagram (sementara, ganti lewat `gallery` di src/data/site.ts) poster layanan
 ```
 
 ## Catatan untuk versi produksi
-- Foto suasana (`public/ig/`) diambil dari rekaman layar feed Instagram, jadi resolusinya rendah. Ganti dengan foto asli resolusi tinggi dari pemilik.
 - Foto minuman hanya dipasang pada menu yang jelas cocok (Mont Blanc, Vietnam Drip, Cappuccino, Ube Matcha Latte, teh). Konfirmasi ke pemilik untuk sisanya.
 - Harga mengikuti buku menu PDF; perbarui `src/data/menu.ts` kalau ada perubahan.
 

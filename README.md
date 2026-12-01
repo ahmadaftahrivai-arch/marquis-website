@@ -60,7 +60,7 @@ public/food/       ← foto menu (WebP transparan, dari PDF)
 src/pages/         ← halaman /menu (slider kategori) & /menu/:kategori
 src/lib/router.tsx ← router mini (History API)
 public/gallery/    ← foto interior asli (atur lewat `gallery` di src/data/site.ts)
-public/vip/, public/romantic/ ← foto public/ig/         ← potongan post Instagram (sementara, ganti lewat `gallery` di src/data/site.ts) poster layanan
+public/vip/, public/romantic/ ← foto & poster layanan
 ```
 
 ## Catatan untuk versi produksi

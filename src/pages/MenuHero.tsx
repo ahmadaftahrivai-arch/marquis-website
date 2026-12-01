@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
 import { Bird } from '@/components/site/brand'
+import { Curtain, CURTAIN_DELAY, useFirstVisit } from '@/components/site/Curtain'
 import { categories } from '@/data/menu'
 import { Link, useTitle } from '@/lib/router'
 import { cn } from '@/lib/utils'
@@ -21,20 +21,13 @@ const covers: Record<string, string> = {
 export const slides = categories.filter((c) => covers[c.id]).map((c) => ({ ...c, hero: covers[c.id] }))
 
 const ease = [0.16, 1, 0.3, 1] as const
-const curtainEase = [0.76, 0, 0.24, 1] as const
-// tirai pembuka hanya diputar sekali per kunjungan
-let introPlayed = false
 
 export function MenuHero() {
   useTitle('Menu · Marquis Coffee & Eatery')
   const reduce = useReducedMotion()
-  const [first] = useState(() => !introPlayed)
-  const [curtain, setCurtain] = useState(first && !reduce)
-  useEffect(() => {
-    introPlayed = true
-  }, [])
+  const first = useFirstVisit()
   // jeda sebelum isi masuk: lebih lama saat tirai diputar
-  const D = reduce ? 0 : first ? 1.05 : 0.1
+  const D = reduce ? 0 : first ? CURTAIN_DELAY : 0.1
   // setelah pembuka selesai, elemen yang baru muncul (mis. thumbnail) tidak ikut menunggu
   const [introDone, setIntroDone] = useState(false)
   useEffect(() => {
@@ -75,29 +68,10 @@ export function MenuHero() {
   return (
     <section className="relative isolate h-svh min-h-[560px] overflow-hidden bg-forest text-marble" aria-roledescription="carousel" aria-label="Kategori menu">
       {/* tirai pembuka: burung emas lalu layar terangkat */}
-      {curtain &&
-        createPortal(
-        <motion.div
-          aria-hidden
-          initial={{ y: 0 }}
-          animate={{ y: '-100%' }}
-          transition={{ duration: 0.9, ease: curtainEase, delay: 0.75 }}
-          onAnimationComplete={() => setCurtain(false)}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-forest"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="flex flex-col items-center"
-          >
-            <Bird className="h-14 w-auto text-gold" />
-            <span className="mt-4 font-heading text-sm tracking-[0.5em] text-gold-soft">MENU</span>
-          </motion.div>
-          <span className="absolute inset-x-0 bottom-0 h-px bg-gold/60" />
-        </motion.div>,
-          document.body,
-        )}
+      <Curtain show={first}>
+        <Bird className="h-14 w-auto text-gold" />
+        <span className="mt-4 font-heading text-sm tracking-[0.5em] text-gold-soft">MENU</span>
+      </Curtain>
 
       {/* latar: versi buram dari foto aktif memberi warna suasana tiap kategori */}
       <AnimatePresence initial={false}>

@@ -8,12 +8,13 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react'
-import { splitText, createTimeline, stagger } from 'animejs'
+import { splitText, createTimeline, stagger, utils } from 'animejs'
 import { ArrowRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { openStatus, waLink } from '@/data/site'
 import { Link } from '@/lib/router'
-import { Bird, DrawnBird, Eyebrow } from './brand'
+import { Bird, DrawnBird, Eyebrow, Logo } from './brand'
+import { Curtain, CURTAIN_DELAY, useFirstVisit } from './Curtain'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -25,6 +26,7 @@ function Plate({
   my,
   depth,
   delay,
+  offset,
   spin = 0,
 }: {
   src: string
@@ -34,6 +36,7 @@ function Plate({
   my: MotionValue<number>
   depth: number
   delay: number
+  offset: number
   spin?: number
 }) {
   const reduce = useReducedMotion()
@@ -47,7 +50,7 @@ function Plate({
         draggable={false}
         initial={reduce ? false : { opacity: 0, scale: 0.6, rotate: -40, y: 60 }}
         animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
-        transition={{ duration: 1.4, ease, delay }}
+        transition={{ duration: 1.4, ease, delay: delay + offset }}
         className="plate-shadow size-full object-contain select-none"
         style={spin && !reduce ? { animation: `spin ${spin}s linear infinite` } : undefined}
       />
@@ -59,6 +62,8 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const reduce = useReducedMotion()
+  const first = useFirstVisit()
+  const D = first ? CURTAIN_DELAY : 0
   const [status, setStatus] = useState(() => openStatus())
 
   useEffect(() => {
@@ -93,13 +98,14 @@ export function Hero() {
         p.style.marginBottom = '-0.12em'
       }
     })
-    const tl = createTimeline({ delay: 500 })
+    utils.set(split.words, { y: '105%' }) // sembunyikan dulu selama jeda/tirai
+    const tl = createTimeline({ delay: 500 + D * 1000 })
     tl.add(split.words, { y: ['105%', '0%'], duration: 1200, ease: 'out(4)', delay: stagger(60) })
     return () => {
       tl.revert()
       split.revert()
     }
-  }, [reduce])
+  }, [reduce, D])
 
   return (
     <section
@@ -108,12 +114,16 @@ export function Hero() {
       onPointerMove={onMove}
       className="emerald-noise relative isolate overflow-hidden text-marble"
     >
+      <Curtain show={first}>
+        <Logo className="scale-150" />
+      </Curtain>
+
       {/* watermark burung seperti di buku menu */}
       <Bird className="pointer-events-none absolute top-1/2 -right-[20%] -z-10 w-[120%] max-w-none -translate-y-1/2 text-gold/[0.05] md:-right-[8%] md:w-[70%]" />
 
       <div className="mx-auto grid min-h-svh max-w-7xl items-center gap-6 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pt-24 lg:pb-10">
         <motion.div style={{ y: textY, opacity: fade }} className="relative z-10">
-          <DrawnBird className="mb-6 h-14 w-auto sm:h-16" />
+          <DrawnBird className="mb-6 h-14 w-auto sm:h-16" delay={D} />
           <Eyebrow className="text-gold-soft">Coffee & Eatery · Sumber, Cirebon</Eyebrow>
           <h1
             ref={titleRef}
@@ -125,7 +135,7 @@ export function Hero() {
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease, delay: 1.25 }}
+            transition={{ duration: 1, ease, delay: 1.25 + D }}
             className="mt-9 flex flex-wrap gap-3"
           >
             <Button
@@ -151,7 +161,7 @@ export function Hero() {
           <motion.ul
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.5 }}
+            transition={{ duration: 1, delay: 1.5 + D }}
             className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-marble/70"
           >
             <li className="flex items-center gap-2">
@@ -175,20 +185,20 @@ export function Hero() {
           <motion.div
             initial={reduce ? false : { scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.6, ease, delay: 0.2 }}
+            transition={{ duration: 1.6, ease, delay: 0.2 + D }}
             className="absolute inset-[9%] rounded-full border border-gold/30"
           />
           <motion.div
             initial={reduce ? false : { scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.6, ease, delay: 0.35 }}
+            transition={{ duration: 1.6, ease, delay: 0.35 + D }}
             className="absolute inset-[15%] rounded-full border border-gold/15 bg-[radial-gradient(circle,rgb(217_164_65/0.12),transparent_70%)]"
           />
-          <Plate src="/food/iga-sapi-bakar.webp" alt="Iga Sapi Bakar" className="inset-[17%]" mx={mx} my={my} depth={10} delay={0.4} spin={90} />
-          <Plate src="/food/classic-tiramisu.webp" alt="Classic Tiramisu" className="top-[2%] left-[0%] w-[36%]" mx={mx} my={my} depth={-22} delay={0.7} />
-          <Plate src="/food/mont-blanc.webp" alt="Mont Blanc" className="top-[0%] right-[6%] w-[19%]" mx={mx} my={my} depth={28} delay={0.85} />
-          <Plate src="/food/marquis-soto-betawi.webp" alt="Marquis Soto Betawi" className="right-[-2%] bottom-[6%] w-[38%]" mx={mx} my={my} depth={-16} delay={1} />
-          <Plate src="/food/ube-matcha-latte.webp" alt="Ube Matcha Latte" className="bottom-[2%] left-[8%] w-[17%]" mx={mx} my={my} depth={34} delay={1.15} />
+          <Plate src="/food/iga-sapi-bakar.webp" alt="Iga Sapi Bakar" className="inset-[17%]" mx={mx} my={my} depth={10} delay={0.4} offset={D} spin={90} />
+          <Plate src="/food/classic-tiramisu.webp" alt="Classic Tiramisu" className="top-[2%] left-[0%] w-[36%]" mx={mx} my={my} depth={-22} delay={0.7} offset={D} />
+          <Plate src="/food/mont-blanc.webp" alt="Mont Blanc" className="top-[0%] right-[6%] w-[19%]" mx={mx} my={my} depth={28} delay={0.85} offset={D} />
+          <Plate src="/food/marquis-soto-betawi.webp" alt="Marquis Soto Betawi" className="right-[-2%] bottom-[6%] w-[38%]" mx={mx} my={my} depth={-16} delay={1} offset={D} />
+          <Plate src="/food/ube-matcha-latte.webp" alt="Ube Matcha Latte" className="bottom-[2%] left-[8%] w-[17%]" mx={mx} my={my} depth={34} delay={1.15} offset={D} />
 
         </motion.div>
       </div>

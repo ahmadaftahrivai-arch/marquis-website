@@ -20,7 +20,7 @@ export function Bird({ className, title }: { className?: string; title?: string 
  * Burung yang "digambar" garis demi garis lalu terisi emas (anime.js createDrawable),
  * kemudian melayang pelan naik-turun.
  */
-export function DrawnBird({ className }: { className?: string }) {
+export function DrawnBird({ className, delay = 0 }: { className?: string; delay?: number }) {
   const ref = useRef<SVGSVGElement>(null)
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export function DrawnBird({ className }: { className?: string }) {
       return
     }
     const drawables = svg.createDrawable(paths)
-    const tl = createTimeline({ delay: 300 })
+    const tl = createTimeline({ delay: 300 + delay * 1000 })
     tl.add(drawables, { draw: ['0 0', '0 1'], duration: 1600, ease: 'inOut(3)', delay: stagger(180) })
       .add(paths, { fillOpacity: [0, 1], duration: 900, ease: 'out(2)' }, '-=500')
       .add(paths, { strokeOpacity: [1, 0], duration: 600 }, '<<')
@@ -46,13 +46,13 @@ export function DrawnBird({ className }: { className?: string }) {
       ease: 'inOutSine',
       alternate: true,
       loop: true,
-      delay: 2400,
+      delay: 2400 + delay * 1000,
     })
     return () => {
       tl.revert()
       float.revert()
     }
-  }, [])
+  }, [delay])
 
   return (
     <svg ref={ref} viewBox={BIRD_VIEWBOX} className={className} aria-hidden overflow="visible">

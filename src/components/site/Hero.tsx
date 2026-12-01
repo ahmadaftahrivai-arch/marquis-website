@@ -90,17 +90,17 @@ export function Hero() {
   useEffect(() => {
     const el = titleRef.current
     if (!el || reduce) return
-    const split = splitText(el, { words: { wrap: 'clip' }, accessible: true })
-    split.words.forEach((w: HTMLElement) => {
+    const split = splitText(el, { chars: { wrap: 'clip' }, accessible: true })
+    split.chars.forEach((w: HTMLElement) => {
       const p = w.parentElement
       if (p && p !== el) {
         p.style.paddingBottom = '0.12em'
         p.style.marginBottom = '-0.12em'
       }
     })
-    utils.set(split.words, { y: '105%' }) // sembunyikan dulu selama jeda/tirai
+    utils.set(split.chars, { y: '105%' }) // sembunyikan dulu selama jeda/tirai
     const tl = createTimeline({ delay: 500 + D * 1000 })
-    tl.add(split.words, { y: ['105%', '0%'], duration: 1200, ease: 'out(4)', delay: stagger(60) })
+    tl.add(split.chars, { y: ['105%', '0%'], duration: 1100, ease: 'out(4)', delay: stagger(55) })
     return () => {
       tl.revert()
       split.revert()
@@ -124,13 +124,10 @@ export function Hero() {
       <div className="mx-auto grid min-h-svh max-w-7xl items-center gap-6 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pt-24 lg:pb-10">
         <motion.div style={{ y: textY, opacity: fade }} className="relative z-10">
           <DrawnBird className="mb-6 h-14 w-auto sm:h-16" delay={D} />
-          <Eyebrow className="text-gold-soft">Coffee & Eatery · Sumber, Cirebon</Eyebrow>
-          <h1
-            ref={titleRef}
-            className="mt-5 text-[clamp(2.7rem,7vw,5.6rem)] leading-[1.02] font-medium text-balance"
-          >
-            Datang, berkumpul, <em className="font-normal text-gold">rayakan</em> bersama.
+          <h1 ref={titleRef} className="text-[clamp(4.5rem,13vw,9.5rem)] leading-[0.95] font-medium tracking-tight">
+            Marquis.
           </h1>
+          <Eyebrow className="mt-6 text-gold-soft">Coffee & Eatery · Sumber, Cirebon</Eyebrow>
 
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 14 }}

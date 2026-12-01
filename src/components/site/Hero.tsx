@@ -15,6 +15,7 @@ import { openStatus, waLink } from '@/data/site'
 import { Link } from '@/lib/router'
 import { Bird, DrawnBird, Eyebrow, Logo } from './brand'
 import { Curtain, CURTAIN_DELAY, useFirstVisit } from './Curtain'
+import { useLang, useT } from '@/lib/i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -64,11 +65,14 @@ export function Hero() {
   const reduce = useReducedMotion()
   const first = useFirstVisit()
   const D = first ? CURTAIN_DELAY : 0
-  const [status, setStatus] = useState(() => openStatus())
+  const t = useT()
+  const lang = useLang()
+  const [now, setNow] = useState(() => Date.now())
+  const status = openStatus(lang, new Date(now))
 
   useEffect(() => {
-    const t = setInterval(() => setStatus(openStatus()), 60_000)
-    return () => clearInterval(t)
+    const id = setInterval(() => setNow(Date.now()), 60_000)
+    return () => clearInterval(id)
   }, [])
 
   // parallax mengikuti kursor
@@ -141,17 +145,17 @@ export function Hero() {
               render={<Link href="/menu" />}
               className="group h-12 rounded-full bg-gold px-6 text-base font-semibold text-forest hover:bg-gold-soft"
             >
-              Lihat menu
+              {t('Lihat menu', 'See menu')}
               <ArrowRightIcon className="transition-transform duration-300 group-hover:translate-x-1" />
             </Button>
             <Button
               size="lg"
               variant="outline"
               nativeButton={false}
-              render={<a href={waLink('Halo Marquis, saya mau reservasi meja.')} target="_blank" rel="noreferrer" />}
+              render={<a href={waLink(t('Halo Marquis, saya mau reservasi meja.', 'Hi Marquis, I would like to book a table.'))} target="_blank" rel="noreferrer" />}
               className="h-12 rounded-full border-gold/40 bg-transparent px-6 text-base text-marble hover:border-gold hover:bg-gold/10 hover:text-marble"
             >
-              Reservasi
+              {t('Reservasi', 'Book a table')}
             </Button>
           </motion.div>
 
@@ -175,7 +179,7 @@ export function Hero() {
         <motion.div
           style={{ y: stageY }}
           className="relative mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none"
-          aria-label="Hidangan khas Marquis"
+          aria-label={t('Hidangan khas Marquis', 'Marquis signature dishes')}
           role="img"
         >
           {/* cincin emas seperti piring saji */}

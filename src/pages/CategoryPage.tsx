@@ -4,19 +4,21 @@ import { categories } from '@/data/menu'
 import { MenuRow } from '@/components/site/MenuRow'
 import { Link, useTitle } from '@/lib/router'
 import { slides } from './MenuHero'
+import { useT } from '@/lib/i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
 export function CategoryPage({ id }: { id: string }) {
   const cat = categories.find((c) => c.id === id)
-  useTitle(`${cat?.label ?? 'Menu'} · Marquis Coffee & Eatery`)
+  const t = useT()
+  useTitle(`${cat ? t(cat.label) : 'Menu'} · Marquis Coffee & Eatery`)
 
   if (!cat) {
     return (
       <section className="flex min-h-svh flex-col items-center justify-center gap-6 bg-paper px-4 text-center">
-        <h1 className="text-5xl text-emerald">Kategori tidak ada</h1>
+        <h1 className="text-5xl text-emerald">{t('Kategori tidak ada', 'Category not found')}</h1>
         <Link href="/menu" className="text-gold-deep underline underline-offset-4">
-          Lihat semua kategori
+          {t('Lihat semua kategori', 'See all categories')}
         </Link>
       </section>
     )
@@ -37,7 +39,7 @@ export function CategoryPage({ id }: { id: string }) {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 sm:px-6 md:flex-row md:justify-between">
           <div className="text-center md:text-left">
             <Link href={`/menu#${cat.id}`} className="inline-flex items-center gap-2 text-sm text-marble/70 transition-colors hover:text-gold-soft">
-              <ArrowLeftIcon className="size-4" /> Semua kategori
+              <ArrowLeftIcon className="size-4" /> {t('Semua kategori', 'All categories')}
             </Link>
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -45,7 +47,7 @@ export function CategoryPage({ id }: { id: string }) {
               transition={{ duration: 0.9, ease }}
               className="mt-4 text-[clamp(3.2rem,10vw,7.5rem)] leading-none font-medium"
             >
-              {cat.label}
+              {t(cat.label)}
             </motion.h1>
           </div>
           <motion.img
@@ -74,7 +76,7 @@ export function CategoryPage({ id }: { id: string }) {
           ))}
 
           {/* kategori sebelum / sesudah */}
-          <nav className="mt-20 grid grid-cols-2 gap-3" aria-label="Kategori lain">
+          <nav className="mt-20 grid grid-cols-2 gap-3" aria-label={t('Kategori lain', 'Other categories')}>
             {[
               { c: prev, dir: 'prev' as const },
               { c: next, dir: 'next' as const },
@@ -88,10 +90,10 @@ export function CategoryPage({ id }: { id: string }) {
                 <span className="min-w-0">
                   <span className="flex items-center gap-1 text-xs text-ink/50 data-[dir=next]:justify-end" data-dir={dir}>
                     {dir === 'prev' ? <ArrowLeftIcon className="size-3.5" /> : null}
-                    {dir === 'prev' ? 'Sebelumnya' : 'Berikutnya'}
+                    {dir === 'prev' ? t('Sebelumnya', 'Previous') : t('Berikutnya', 'Next')}
                     {dir === 'next' ? <ArrowRightIcon className="size-3.5" /> : null}
                   </span>
-                  <span className="mt-1 block truncate font-heading text-xl text-emerald sm:text-2xl">{c.label}</span>
+                  <span className="mt-1 block truncate font-heading text-xl text-emerald sm:text-2xl">{t(c.label)}</span>
                 </span>
               </Link>
             ))}

@@ -6,6 +6,7 @@ import { Curtain, CURTAIN_DELAY, useFirstVisit } from '@/components/site/Curtain
 import { categories } from '@/data/menu'
 import { Link, useTitle } from '@/lib/router'
 import { cn } from '@/lib/utils'
+import { useT } from '@/lib/i18n'
 
 /** Foto sampul tiap kategori di slider (potongan asli dari buku menu). */
 const covers: Record<string, string> = {
@@ -23,6 +24,7 @@ export const slides = categories.filter((c) => covers[c.id]).map((c) => ({ ...c,
 const ease = [0.16, 1, 0.3, 1] as const
 
 export function MenuHero() {
+  const t = useT()
   useTitle('Menu · Marquis Coffee & Eatery')
   const reduce = useReducedMotion()
   const first = useFirstVisit()
@@ -66,7 +68,7 @@ export function MenuHero() {
   const thumbs = [1, 2, 3, 4].map((k) => slides[(index + k) % slides.length])
 
   return (
-    <section className="relative isolate h-svh min-h-[560px] overflow-hidden bg-forest text-marble" aria-roledescription="carousel" aria-label="Kategori menu">
+    <section className="relative isolate h-svh min-h-[560px] overflow-hidden bg-forest text-marble" aria-roledescription="carousel" aria-label={t('Kategori menu', 'Menu categories')}>
       {/* tirai pembuka: burung emas lalu layar terangkat */}
       <Curtain show={first}>
         <Bird className="h-14 w-auto text-gold" />
@@ -130,7 +132,7 @@ export function MenuHero() {
                 exit={{ y: '-105%' }}
                 transition={{ duration: 0.7, ease }}
               >
-                {slide.label}
+                {t(slide.label)}
               </motion.span>
             </h1>
             <motion.div
@@ -144,7 +146,7 @@ export function MenuHero() {
                 href={`/menu/${slide.id}`}
                 className="inline-flex h-11 items-center rounded-full border border-marble/60 bg-forest/75 px-6 text-xs font-semibold tracking-[0.25em] uppercase backdrop-blur-sm transition-colors hover:border-gold hover:bg-gold hover:text-forest"
               >
-                Lihat menu
+                {t('Lihat menu', 'View menu')}
               </Link>
             </motion.div>
           </motion.div>
@@ -155,7 +157,7 @@ export function MenuHero() {
       <motion.div className="absolute bottom-5 left-4 z-10 md:top-[calc(50%-1.5rem)] md:bottom-auto md:left-8" {...enter(0.45, { x: -40 })}>
       <button
         onClick={() => go(-1)}
-        aria-label="Kategori sebelumnya"
+        aria-label={t('Kategori sebelumnya', 'Previous category')}
         className="flex size-12 items-center justify-center rounded-full border border-marble/30 bg-forest/30 backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
       >
         <ArrowLeftIcon className="size-5" />
@@ -164,7 +166,7 @@ export function MenuHero() {
       <motion.div className="absolute right-4 bottom-5 z-10 md:top-[calc(50%-1.5rem)] md:right-8 md:bottom-auto" {...enter(0.45, { x: 40 })}>
       <button
         onClick={() => go(1)}
-        aria-label="Kategori berikutnya"
+        aria-label={t('Kategori berikutnya', 'Next category')}
         className="flex size-12 items-center justify-center rounded-full border border-marble/30 bg-forest/30 backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
       >
         <ArrowRightIcon className="size-5" />
@@ -178,7 +180,7 @@ export function MenuHero() {
           <button
             key={s.id}
             onClick={() => goTo(i)}
-            aria-label={s.label}
+            aria-label={t(s.label)}
             aria-current={i === index}
             className={cn('h-1.5 rounded-full transition-all duration-500', i === index ? 'w-8 bg-gold' : 'w-1.5 bg-marble/40 hover:bg-marble/70')}
           />
@@ -191,16 +193,16 @@ export function MenuHero() {
 
       {/* thumbnail kategori berikutnya */}
       <div className="absolute right-8 bottom-6 z-10 hidden gap-2 md:flex">
-        {thumbs.map((t, k) => (
+        {thumbs.map((th, k) => (
           <motion.button
             layout
-            key={t.id}
+            key={th.id}
             {...enter(0.6 + k * 0.07, { y: 30 })}
-            onClick={() => goTo(slides.indexOf(t))}
-            aria-label={`Ke ${t.label}`}
+            onClick={() => goTo(slides.indexOf(th))}
+            aria-label={`${t('Ke', 'Go to')} ${t(th.label)}`}
             className="group flex size-20 items-center justify-center rounded-xl border border-marble/15 bg-forest/50 backdrop-blur-md transition-colors hover:border-gold/60"
           >
-            <img src={t.hero} alt="" className="size-16 object-contain transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12" />
+            <img src={th.hero} alt="" className="size-16 object-contain transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12" />
           </motion.button>
         ))}
       </div>

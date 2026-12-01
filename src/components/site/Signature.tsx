@@ -5,6 +5,7 @@ import { chefPicks, formatK, formatRp } from '@/data/menu'
 import { Link } from '@/lib/router'
 import { cn } from '@/lib/utils'
 import { Eyebrow } from './brand'
+import { useT } from '@/lib/i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const AUTOPLAY = 5000
@@ -14,6 +15,7 @@ const AUTOPLAY = 5000
  * Berganti otomatis (berhenti saat disentuh / tidak terlihat), bisa dipilih manual.
  */
 export function Signature() {
+  const t = useT()
   const picks = chefPicks
   const reduce = useReducedMotion()
   const ref = useRef<HTMLElement>(null)
@@ -60,7 +62,7 @@ export function Signature() {
       onBlurCapture={() => setPaused(false)}
       className="marble relative overflow-hidden py-20 sm:py-28"
       aria-roledescription="carousel"
-      aria-label="Signature, pilihan chef"
+      aria-label={t('Signature, pilihan chef', 'Signature, chef’s picks')}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         {/* panggung piring */}
@@ -120,7 +122,7 @@ export function Signature() {
 
         {/* info + pilihan */}
         <div className="min-w-0 text-center lg:text-left">
-          <Eyebrow className="text-gold-deep">Signature · pilihan chef</Eyebrow>
+          <Eyebrow className="text-gold-deep">{t('Signature · pilihan chef', 'Signature · chef’s picks')}</Eyebrow>
 
           <div className="mt-5 min-h-[9.5rem] sm:min-h-[11rem]" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
@@ -138,7 +140,7 @@ export function Signature() {
                   </span>
                   {item.spicy && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#b4321e]/10 px-2.5 py-1 text-xs font-medium text-[#9c2a17]">
-                      <FlameIcon className="size-3.5" /> Bisa pedas
+                      <FlameIcon className="size-3.5" /> {t('Bisa pedas', 'Can be spicy')}
                     </span>
                   )}
                 </div>
@@ -150,7 +152,7 @@ export function Signature() {
           <div
             ref={railRef}
             role="tablist"
-            aria-label="Pilih hidangan"
+            aria-label={t('Pilih hidangan', 'Choose a dish')}
             className="no-scrollbar -mx-4 mt-8 flex snap-x gap-2 overflow-x-auto px-4 py-2 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-6 lg:overflow-visible"
           >
             {picks.map((p, i) => (
@@ -179,7 +181,7 @@ export function Signature() {
                 go(-1)
                 setTick((t) => t + 1)
               }}
-              aria-label="Hidangan sebelumnya"
+              aria-label={t('Hidangan sebelumnya', 'Previous dish')}
               className="flex size-11 items-center justify-center rounded-full border border-ink/15 text-emerald transition-colors hover:border-emerald hover:bg-emerald hover:text-gold-soft"
             >
               <ArrowLeftIcon className="size-4" />
@@ -189,7 +191,7 @@ export function Signature() {
                 go(1)
                 setTick((t) => t + 1)
               }}
-              aria-label="Hidangan berikutnya"
+              aria-label={t('Hidangan berikutnya', 'Next dish')}
               className="flex size-11 items-center justify-center rounded-full border border-ink/15 text-emerald transition-colors hover:border-emerald hover:bg-emerald hover:text-gold-soft"
             >
               <ArrowRightIcon className="size-4" />
@@ -201,7 +203,7 @@ export function Signature() {
               href="/menu"
               className="group ml-auto hidden items-center gap-1.5 text-sm font-medium text-gold-deep lg:inline-flex"
             >
-              Semua menu <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+              {t('Semua menu', 'Full menu')} <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

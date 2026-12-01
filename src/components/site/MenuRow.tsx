@@ -1,8 +1,10 @@
 import { motion } from 'motion/react'
 import { ChefHatIcon, CoffeeIcon, FlameIcon, SnowflakeIcon } from 'lucide-react'
 import { formatK, formatRp, type Item } from '@/data/menu'
+import { useT } from '@/lib/i18n'
 
 export function MenuRow({ item, delay, reserve = true }: { item: Item & { category?: string }; delay: number; reserve?: boolean }) {
+  const t = useT()
   return (
     <motion.li
       layout="position"
@@ -29,7 +31,7 @@ export function MenuRow({ item, delay, reserve = true }: { item: Item & { catego
           </h4>
           <span className="mt-2 h-px min-w-6 flex-1 border-b border-dotted border-ink/25" aria-hidden />
           <span className="font-heading text-lg whitespace-nowrap text-gold-deep" aria-label={formatRp(item.price)}>
-            {item.variants ? <span className="mr-1 text-xs text-ink/45">mulai</span> : null}
+            {item.variants ? <span className="mr-1 text-xs text-ink/45">{t('mulai', 'from')}</span> : null}
             {formatK(item.price)}
           </span>
         </div>
@@ -37,7 +39,7 @@ export function MenuRow({ item, delay, reserve = true }: { item: Item & { catego
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {item.variants.map((v) => (
               <li key={v.code} className="rounded-full border border-ink/15 px-2.5 py-1 text-xs text-ink/75">
-                {v.label} <span className="text-gold-deep">{formatK(v.price)}</span>
+                {t(v.label)} <span className="text-gold-deep">{formatK(v.price)}</span>
               </li>
             ))}
           </ul>
@@ -51,7 +53,7 @@ export function MenuRow({ item, delay, reserve = true }: { item: Item & { catego
             )}
             {item.spicy && (
               <span className="inline-flex items-center gap-1 rounded-full bg-[#b4321e]/10 px-2 py-0.5 font-medium text-[#9c2a17]">
-                <FlameIcon className="size-3" /> Pedas
+                <FlameIcon className="size-3" /> {t('Pedas', 'Spicy')}
               </span>
             )}
             {item.iced && (

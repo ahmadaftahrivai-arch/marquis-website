@@ -5,6 +5,7 @@ import { gallery, igLink, site } from '@/data/site'
 import { cn } from '@/lib/utils'
 import { Lightbox } from './Lightbox'
 import { Reveal } from './motion'
+import { useT } from '@/lib/i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -17,17 +18,18 @@ const span: Record<string, string> = {
 /** Satu kotak galeri: terbuka dari bawah saat masuk layar, foto sedikit zoom-out. */
 function Tile({ i, onOpen }: { i: number; onOpen: (i: number) => void }) {
   const g = gallery[i]
+  const t = useT()
   const reduce = useReducedMotion()
   return (
     <motion.button
       onClick={() => onOpen(i)}
-      aria-label={`Buka foto: ${g.label}`}
+      aria-label={`${t('Buka foto', 'Open photo')}: ${t(g.label)}`}
       className={cn('group relative overflow-hidden rounded-[1.25rem] bg-forest text-left', span[g.size ?? ''])}
     >
       <motion.img
         layoutId={`gal-${i}`}
         src={g.src}
-        alt={g.label}
+        alt={t(g.label)}
         loading="lazy"
         initial={reduce ? false : { scale: 1.25 }}
         whileInView={{ scale: 1 }}
@@ -52,6 +54,7 @@ function Tile({ i, onOpen }: { i: number; onOpen: (i: number) => void }) {
 }
 
 export function Spaces() {
+  const t = useT()
   const [open, setOpen] = useState<number | null>(null)
   const [origin, setOrigin] = useState(0)
   const openAt = useCallback((i: number) => {
@@ -66,7 +69,7 @@ export function Spaces() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-4xl font-medium sm:text-6xl">
-            <em className="text-gold-shine">Suasana</em>
+            <em className="text-gold-shine">{t('Suasana', 'Ambience')}</em>
           </h2>
           <a
             href={igLink}

@@ -4,12 +4,14 @@ import { ArrowUpRightIcon, StarIcon } from 'lucide-react'
 import { googleRating, mapsUrl, reviews } from '@/data/site'
 import { Eyebrow } from './brand'
 import { Reveal } from './motion'
+import { useT } from '@/lib/i18n'
 
 type Review = (typeof reviews)[number]
 
 function Stars({ className = 'size-4' }: { className?: string }) {
+  const t = useT()
   return (
-    <span className="flex gap-0.5 text-gold" aria-label="5 dari 5 bintang">
+    <span className="flex gap-0.5 text-gold" aria-label={t('5 dari 5 bintang', '5 out of 5 stars')}>
       {Array.from({ length: 5 }).map((_, i) => (
         <StarIcon key={i} className={`${className} fill-current`} />
       ))}
@@ -18,6 +20,7 @@ function Stars({ className = 'size-4' }: { className?: string }) {
 }
 
 function Card({ r, hidden }: { r: Review; hidden?: boolean }) {
+  const t = useT()
   return (
     <figure
       aria-hidden={hidden}
@@ -31,7 +34,7 @@ function Card({ r, hidden }: { r: Review; hidden?: boolean }) {
           <span className="block font-semibold text-emerald">{r.name}</span>
           <span className="text-xs text-ink/50">
             {r.guide ? 'Local Guide · ' : ''}
-            {r.when}
+            {t(r.when)}
           </span>
         </span>
       </figcaption>
@@ -72,12 +75,13 @@ function Row({ items, reverse = false, speed = 70000 }: { items: Review[]; rever
 }
 
 export function Reviews() {
+  const t = useT()
   const half = Math.ceil(reviews.length / 2)
   return (
     <section id="ulasan" className="marble overflow-hidden py-24 sm:py-32">
       <div className="mx-auto flex max-w-6xl flex-col items-center px-4 text-center sm:px-6">
         <Reveal className="flex flex-col items-center">
-          <Eyebrow className="text-gold-deep">Kata mereka</Eyebrow>
+          <Eyebrow className="text-gold-deep">{t('Kata mereka', 'Reviews')}</Eyebrow>
           <p className="mt-4 font-heading text-[clamp(4.5rem,12vw,7.5rem)] leading-none text-emerald">
             {googleRating.toLocaleString('id-ID', { minimumFractionDigits: 1 })}
           </p>
@@ -88,7 +92,7 @@ export function Reviews() {
             rel="noreferrer"
             className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold-deep"
           >
-            Ulasan di Google Maps
+            {t('Ulasan di Google Maps', 'Reviews on Google Maps')}
             <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </Reveal>

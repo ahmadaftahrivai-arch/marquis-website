@@ -22,6 +22,7 @@
 | "Mau pesan meja" | Satu tombol **Reservasi → WhatsApp** dengan pesan otomatis |
 | "Ada layanan apa?" | **Layanan**: VIP Room, Romantic Dinner, Tiramisu Whole |
 | "Tempatnya kayak apa?" | **Galeri suasana** bento + lightbox (klik, geser, Esc) |
+| Turis / tamu asing | Tombol **ID / EN** di navbar: seluruh teks berganti bahasa, pilihan diingat di perangkat |
 | "Bagus nggak?" | **Ulasan**: rating 4,9 Google Maps + 7 ulasan asli yang berjalan pelan |
 | "Di mana tepatnya?" | Peta Google + tombol petunjuk arah |
 | Pengunjung di HP | **Bar aksi melayang** (Menu · Reservasi) yang muncul setelah hero, menu navigasi layar penuh |
@@ -60,6 +61,7 @@ src/data/bird.ts   ← logo burung (path SVG hasil trace)
 public/food/       ← foto menu (WebP transparan, dari PDF)
 src/pages/         ← halaman /menu (slider kategori) & /menu/:kategori
 src/lib/router.tsx ← router mini (History API)
+src/lib/i18n.tsx   ← dwibahasa ID/EN (teks data memakai { id, en })
 public/gallery/    ← foto interior asli (atur lewat `gallery` di src/data/site.ts)
 public/vip/, public/romantic/ ← foto & poster layanan
 ```

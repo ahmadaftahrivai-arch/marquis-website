@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { motion, type PanInfo } from 'motion/react'
 import { ArrowLeftIcon, ArrowRightIcon, XIcon } from 'lucide-react'
+import { useT, type Tx } from '@/lib/i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
-export type LightboxItem = { src: string; label: string }
+export type LightboxItem = { src: string; label: Tx }
 
 /** Lightbox generik: klik untuk tutup, panah/geser untuk pindah, Esc untuk keluar. */
 export function Lightbox({
@@ -23,6 +24,8 @@ export function Lightbox({
   onStep: (d: number) => void
 }) {
   const g = items[index]
+  const t = useT()
+  const label = t(g.label)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -48,7 +51,7 @@ export function Lightbox({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label={g.label}
+      aria-label={label}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -68,7 +71,7 @@ export function Lightbox({
           layoutId={index === origin ? `${layoutPrefix}-${index}` : undefined}
           key={index}
           src={g.src}
-          alt={g.label}
+          alt={label}
           draggable={false}
           initial={index === origin ? undefined : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -82,7 +85,7 @@ export function Lightbox({
         </figcaption>
       </motion.figure>
 
-      <button onClick={onClose} aria-label="Tutup" className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-full border border-marble/25 text-marble hover:border-gold hover:text-gold">
+      <button onClick={onClose} aria-label={t('Tutup', 'Close')} className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-full border border-marble/25 text-marble hover:border-gold hover:text-gold">
         <XIcon className="size-5" />
       </button>
       <button
@@ -90,7 +93,7 @@ export function Lightbox({
           e.stopPropagation()
           onStep(-1)
         }}
-        aria-label="Foto sebelumnya"
+        aria-label={t('Foto sebelumnya', 'Previous photo')}
         className="absolute bottom-6 left-1/2 flex size-11 -translate-x-[120%] items-center justify-center rounded-full border border-marble/25 text-marble hover:border-gold hover:text-gold sm:top-1/2 sm:bottom-auto sm:left-6 sm:translate-x-0 sm:-translate-y-1/2"
       >
         <ArrowLeftIcon className="size-5" />
@@ -100,7 +103,7 @@ export function Lightbox({
           e.stopPropagation()
           onStep(1)
         }}
-        aria-label="Foto berikutnya"
+        aria-label={t('Foto berikutnya', 'Next photo')}
         className="absolute right-1/2 bottom-6 flex size-11 translate-x-[120%] items-center justify-center rounded-full border border-marble/25 text-marble hover:border-gold hover:text-gold sm:top-1/2 sm:right-6 sm:bottom-auto sm:translate-x-0 sm:-translate-y-1/2"
       >
         <ArrowRightIcon className="size-5" />

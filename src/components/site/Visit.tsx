@@ -4,15 +4,17 @@ import { hours, igLink, mapsEmbed, mapsUrl, openStatus, site, waLink } from '@/d
 import { Bird, Logo } from './brand'
 import { Link } from '@/lib/router'
 import { Reveal } from './motion'
+import { useLang, useT } from '@/lib/i18n'
 
 export function Visit() {
-  const status = openStatus()
+  const t = useT()
+  const status = openStatus(useLang())
   return (
     <section id="kunjungi" className="bg-paper py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <h2 className="text-4xl font-medium text-emerald sm:text-6xl">
-            <em className="text-gold-deep">Kunjungi</em> kami
+            <em className="text-gold-deep">{t('Kunjungi', 'Visit')}</em> {t('kami', 'us')}
           </h2>
 
           <p className="mt-8 text-lg leading-relaxed text-ink/75">
@@ -23,8 +25,8 @@ export function Visit() {
 
           <dl className="mt-6 max-w-xs space-y-1.5">
             {hours.map((h, i) => (
-              <div key={h.label} className={`flex justify-between ${i === status.rowIndex ? 'font-semibold text-emerald' : 'text-ink/60'}`}>
-                <dt>{h.label}</dt>
+              <div key={h.label.id} className={`flex justify-between ${i === status.rowIndex ? 'font-semibold text-emerald' : 'text-ink/60'}`}>
+                <dt>{t(h.label)}</dt>
                 <dd className="tabular-nums">
                   {String(h.open).padStart(2, '0')}.00 – {h.close}.00
                 </dd>
@@ -33,16 +35,16 @@ export function Visit() {
           </dl>
           <p className="mt-4 inline-flex items-center gap-2 text-sm text-ink/70">
             <span className={`size-2 rounded-full ${status.isOpen ? 'bg-emerald-500' : 'bg-ink/30'}`} />
-            {status.isOpen ? 'Buka sekarang' : 'Sedang tutup'}
+            {status.short}
           </p>
 
           <div id="reservasi" className="mt-10 flex scroll-mt-28 flex-wrap gap-3">
             <Button
               nativeButton={false}
-              render={<a href={waLink('Halo Marquis, saya mau reservasi meja.')} target="_blank" rel="noreferrer" />}
+              render={<a href={waLink(t('Halo Marquis, saya mau reservasi meja.', 'Hi Marquis, I would like to book a table.'))} target="_blank" rel="noreferrer" />}
               className="h-12 rounded-full bg-emerald px-6 text-base font-semibold text-gold-soft hover:bg-emerald-2"
             >
-              <MessageCircleIcon /> Reservasi
+              <MessageCircleIcon /> {t('Reservasi', 'Book a table')}
             </Button>
             <Button
               variant="outline"
@@ -50,7 +52,7 @@ export function Visit() {
               render={<a href={mapsUrl} target="_blank" rel="noreferrer" />}
               className="group h-12 rounded-full border-ink/20 bg-transparent px-6 text-base"
             >
-              Petunjuk arah <ArrowUpRightIcon className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              {t('Petunjuk arah', 'Get directions')} <ArrowUpRightIcon className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Button>
           </div>
         </Reveal>
@@ -58,7 +60,7 @@ export function Visit() {
         <Reveal delay={0.1}>
           <div className="overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-[0_40px_80px_-40px_rgb(7_42_33/0.4)]">
             <iframe
-              title="Peta lokasi Marquis Coffee & Eatery"
+              title={t('Peta lokasi Marquis Coffee & Eatery', 'Map of Marquis Coffee & Eatery')}
               src={mapsEmbed}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -72,11 +74,11 @@ export function Visit() {
 }
 
 const footerNav = [
-  { href: '/', label: 'Beranda' },
-  { href: '/menu', label: 'Menu' },
-  { href: '/#layanan', label: 'Layanan' },
-  { href: '/#suasana', label: 'Suasana' },
-  { href: '/#kunjungi', label: 'Kunjungi' },
+  { href: '/', label: { id: 'Beranda', en: 'Home' } },
+  { href: '/menu', label: { id: 'Menu', en: 'Menu' } },
+  { href: '/#layanan', label: { id: 'Layanan', en: 'Services' } },
+  { href: '/#suasana', label: { id: 'Suasana', en: 'Ambience' } },
+  { href: '/#kunjungi', label: { id: 'Kunjungi', en: 'Visit' } },
 ]
 
 function FooterTitle({ children }: { children: string }) {
@@ -84,6 +86,7 @@ function FooterTitle({ children }: { children: string }) {
 }
 
 export function Footer() {
+  const t = useT()
   const year = new Date().getFullYear()
   const link = 'transition-colors hover:text-gold-soft'
   return (
@@ -94,7 +97,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-marble/60">
-              Tempat semua orang datang, berkumpul, dan merayakan hari spesial.
+              {t('Tempat semua orang datang, berkumpul, dan merayakan hari spesial.', 'A place for everyone to gather and celebrate special days.')}
             </p>
             <div className="mt-6 flex gap-2">
               {[
@@ -117,12 +120,12 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer">
-            <FooterTitle>Jelajahi</FooterTitle>
+            <FooterTitle>{t('Jelajahi', 'Explore')}</FooterTitle>
             <ul className="space-y-2.5 text-sm text-marble/70">
               {footerNav.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={link}>
-                    {l.label}
+                    {t(l.label)}
                   </Link>
                 </li>
               ))}
@@ -130,11 +133,11 @@ export function Footer() {
           </nav>
 
           <div>
-            <FooterTitle>Jam buka</FooterTitle>
+            <FooterTitle>{t('Jam buka', 'Opening hours')}</FooterTitle>
             <dl className="space-y-2.5 text-sm text-marble/70">
               {hours.map((h) => (
-                <div key={h.label}>
-                  <dt>{h.label}</dt>
+                <div key={h.label.id}>
+                  <dt>{t(h.label)}</dt>
                   <dd className="text-marble tabular-nums">
                     {String(h.open).padStart(2, '0')}.00 – {h.close}.00
                   </dd>
@@ -144,7 +147,7 @@ export function Footer() {
           </div>
 
           <div className="col-span-2 md:col-span-1">
-            <FooterTitle>Kontak</FooterTitle>
+            <FooterTitle>{t('Kontak', 'Contact')}</FooterTitle>
             <ul className="space-y-2.5 text-sm text-marble/70">
               <li>
                 <a className={link} href={waLink()} target="_blank" rel="noreferrer">
@@ -171,7 +174,7 @@ export function Footer() {
           <p>
             © {year} {site.full}
           </p>
-          <p>Konsep portofolio · bukan situs resmi Marquis</p>
+          <p>{t('Konsep portofolio · bukan situs resmi Marquis', 'Portfolio concept · not the official Marquis website')}</p>
         </div>
       </div>
     </footer>

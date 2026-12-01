@@ -1,10 +1,12 @@
+import type { Tx } from '@/lib/i18n'
+
 /**
  * Menu lengkap Marquis Coffee & Eatery, disalin dari buku menu PDF.
  * Harga dalam ribuan rupiah (38 = Rp38.000), sudah termasuk pajak.
  * `code` = nomor pesanan di menu; `iced` / `hot` = kode untuk versi dingin / panas.
  */
 
-export type Variant = { code: string; label: string; price: number }
+export type Variant = { code: string; label: Tx; price: number }
 
 export type Item = {
   code?: string
@@ -26,7 +28,7 @@ export type Group = { title?: string; note?: string; items: Item[] }
 
 export type Category = {
   id: string
-  label: string
+  label: Tx
   blurb: string
   cover: string
   groups: Group[]
@@ -37,7 +39,7 @@ const img = (slug: string) => `/food/${slug}.webp`
 export const categories: Category[] = [
   {
     id: 'kopi',
-    label: 'Kopi',
+    label: { id: 'Kopi', en: 'Coffee' },
     blurb: 'Dari espresso sampai signature racikan barista Marquis.',
     cover: img('mont-blanc'),
     groups: [
@@ -81,7 +83,7 @@ export const categories: Category[] = [
   },
   {
     id: 'non-kopi',
-    label: 'Non-Kopi & Teh',
+    label: { id: 'Non-Kopi & Teh', en: 'Non-Coffee & Tea' },
     blurb: 'Matcha, ube, cokelat, cheese cloud, dan teh segar.',
     cover: img('ube-matcha-latte'),
     groups: [
@@ -124,7 +126,7 @@ export const categories: Category[] = [
   },
   {
     id: 'camilan',
-    label: 'Camilan',
+    label: { id: 'Camilan', en: 'Snacks' },
     blurb: 'Teman ngobrol: gurih, renyah, dan enak dibagi.',
     cover: img('mix-platter'),
     groups: [
@@ -155,7 +157,7 @@ export const categories: Category[] = [
   },
   {
     id: 'manis',
-    label: 'Manis',
+    label: { id: 'Manis', en: 'Sweets' },
     blurb: 'Sweet corners: dari pisang bakar sampai tiramisu bertanda M.',
     cover: img('classic-tiramisu'),
     groups: [
@@ -170,9 +172,9 @@ export const categories: Category[] = [
             price: 20,
             img: img('roti-bakar'),
             variants: [
-              { code: '311', label: 'Cokelat', price: 20 },
-              { code: '312', label: 'Keju Susu', price: 20 },
-              { code: '315', label: 'Cokelat Keju', price: 22 },
+              { code: '311', label: { id: 'Cokelat', en: 'Chocolate' }, price: 20 },
+              { code: '312', label: { id: 'Keju Susu', en: 'Cheese & Milk' }, price: 20 },
+              { code: '315', label: { id: 'Cokelat Keju', en: 'Chocolate Cheese' }, price: 22 },
             ],
           },
           {
@@ -180,9 +182,9 @@ export const categories: Category[] = [
             price: 20,
             img: img('pisang-bakar'),
             variants: [
-              { code: '318', label: 'Cokelat', price: 20 },
-              { code: '319', label: 'Keju', price: 20 },
-              { code: '320', label: 'Cokelat Keju', price: 23 },
+              { code: '318', label: { id: 'Cokelat', en: 'Chocolate' }, price: 20 },
+              { code: '319', label: { id: 'Keju', en: 'Cheese' }, price: 20 },
+              { code: '320', label: { id: 'Cokelat Keju', en: 'Chocolate Cheese' }, price: 23 },
             ],
           },
           {
@@ -190,9 +192,9 @@ export const categories: Category[] = [
             price: 22,
             img: img('pisang-gulung'),
             variants: [
-              { code: '321', label: 'Cokelat', price: 22 },
-              { code: '322', label: 'Keju', price: 22 },
-              { code: '323', label: 'Cokelat Keju', price: 25 },
+              { code: '321', label: { id: 'Cokelat', en: 'Chocolate' }, price: 22 },
+              { code: '322', label: { id: 'Keju', en: 'Cheese' }, price: 22 },
+              { code: '323', label: { id: 'Cokelat Keju', en: 'Chocolate Cheese' }, price: 25 },
             ],
           },
         ],
@@ -209,7 +211,7 @@ export const categories: Category[] = [
   },
   {
     id: 'nusantara',
-    label: 'Nusantara',
+    label: { id: 'Nusantara', en: 'Indonesian' },
     blurb: 'Rempah, kuah, dan bakaran khas berbagai daerah di Indonesia.',
     cover: img('iga-sapi-bakar'),
     groups: [
@@ -237,7 +239,7 @@ export const categories: Category[] = [
   },
   {
     id: 'asian',
-    label: 'Asian Fusion',
+    label: { id: 'Asian Fusion', en: 'Asian Fusion' },
     blurb: 'Katsu, teriyaki, kway teow, dan sambal matah dalam satu meja.',
     cover: img('curry-chicken-katsu'),
     groups: [
@@ -257,7 +259,7 @@ export const categories: Category[] = [
   },
   {
     id: 'western',
-    label: 'Western',
+    label: { id: 'Western', en: 'Western' },
     blurb: 'Pasta, steak, burger, dan salad Mediterania.',
     cover: img('grilled-chicken-steak'),
     groups: [
@@ -278,7 +280,7 @@ export const categories: Category[] = [
   },
   {
     id: 'tambahan',
-    label: 'Tambahan',
+    label: { id: 'Tambahan', en: 'Extras' },
     blurb: 'Nasi, sambal, dan pelengkap.',
     cover: img('beans'),
     groups: [

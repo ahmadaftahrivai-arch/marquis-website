@@ -145,6 +145,12 @@
   .plate-shadow-soft { filter: drop-shadow(0 18px 22px rgb(18 38 31 / 0.22)); }
 }
 
+/* kursor asli disembunyikan saat kursor custom aktif (desktop) */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
 @keyframes shine {
   to { background-position: -200% 0; }
 }

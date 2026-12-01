@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react
 type Mode = 'idle' | 'link' | 'label'
 
 /**
- * Kursor pendamping: lingkaran emas yang mengikuti kursor asli (kursor asli tetap ada).
+ * Kursor custom: titik emas tepat di posisi mouse + lingkaran yang mengikuti halus (kursor asli disembunyikan).
  * - di atas link/tombol: membesar
  * - di atas elemen ber-`data-cursor="Teks"`: jadi bulatan emas berisi teks (mis. "Lihat", "Geser")
  * Aktif hanya di perangkat dengan mouse dan bila animasi tidak dimatikan.
@@ -31,6 +31,8 @@ export function Cursor() {
 
   useEffect(() => {
     if (!enabled) return
+    const root = document.documentElement
+    root.classList.add('custom-cursor')
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
       x.set(e.clientX)
@@ -39,6 +41,11 @@ export function Cursor() {
     }
     const over = (e: PointerEvent) => {
       const el = e.target as Element | null
+      // di dalam iframe (peta) kursor bawaan peta yang dipakai
+      if (el?.tagName === 'IFRAME') {
+        setVisible(false)
+        return
+      }
       const tagged = el?.closest<HTMLElement>('[data-cursor]')
       if (tagged) {
         setMode('label')
@@ -58,6 +65,7 @@ export function Cursor() {
     window.addEventListener('pointerdown', press)
     window.addEventListener('pointerup', release)
     return () => {
+      root.classList.remove('custom-cursor')
       window.removeEventListener('pointermove', move)
       document.removeEventListener('pointerover', over)
       document.documentElement.removeEventListener('pointerleave', leave)
@@ -70,6 +78,15 @@ export function Cursor() {
 
   const size = mode === 'label' ? 84 : mode === 'link' ? 52 : 34
   return (
+    <>
+    {/* titik presisi: tanpa jeda */}
+    <motion.div aria-hidden style={{ x, y }} className="pointer-events-none fixed top-0 left-0 z-[71]">
+      <motion.span
+        animate={{ opacity: visible && mode !== 'label' ? 1 : 0, scale: down ? 0.6 : 1 }}
+        transition={{ duration: 0.15 }}
+        className="block size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_0_1.5px_rgb(7_42_33/0.35)]"
+      />
+    </motion.div>
     <motion.div
       aria-hidden
       style={{ x: sx, y: sy }}
@@ -103,5 +120,6 @@ export function Cursor() {
         </AnimatePresence>
       </motion.div>
     </motion.div>
+    </>
   )
 }

@@ -104,7 +104,7 @@ export function MenuHero() {
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.img
             key={slide.id}
-            {...responsive(slide.hero, 'min(88vw, 40rem)')}
+            {...responsive(slide.hero, '(min-width: 768px) min(40rem, 60svh), min(72vw, 44svh)')}
             alt=""
             draggable={false}
             custom={dir}
@@ -117,7 +117,7 @@ export function MenuHero() {
             animate="center"
             exit="exit"
             transition={{ duration: 1, ease }}
-            className="plate-shadow pointer-events-none max-h-[62svh] w-[min(88vw,40rem)] object-contain select-none"
+            className="plate-shadow pointer-events-none size-[min(72vw,44svh)] object-contain md:size-[min(40rem,60svh)] select-none"
           />
         </AnimatePresence>
         </motion.div>

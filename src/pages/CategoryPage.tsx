@@ -57,7 +57,7 @@ export function CategoryPage({ id }: { id: string }) {
             initial={{ opacity: 0, rotate: -60, scale: 0.8 }}
             animate={{ opacity: 1, rotate: 0, scale: 1 }}
             transition={{ duration: 1.2, ease }}
-            className="plate-shadow w-60 object-contain sm:w-72 md:w-80"
+            className="plate-shadow size-52 object-contain sm:size-64 md:size-72"
           />
         </div>
       </section>

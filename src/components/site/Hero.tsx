@@ -56,8 +56,8 @@ function Plate({
         initial={reduce ? false : { opacity: 0, scale: 0.6, rotate: -40, y: 60 }}
         animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
         transition={{ duration: 1.4, ease, delay: delay + offset }}
-        className="plate-shadow size-full object-contain select-none"
-        style={spin && !reduce ? { animation: `spin ${spin}s linear infinite` } : undefined}
+        className={`plate-shadow size-full object-contain select-none ${spin && !reduce ? 'lg:animate-[spin_var(--spin)_linear_infinite]' : ''}`}
+        style={spin && !reduce ? ({ '--spin': `${spin}s` } as React.CSSProperties) : undefined}
       />
     </motion.div>
   )
@@ -92,7 +92,6 @@ export function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const stageY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '22%'])
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-10%'])
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.2])
 
   // judul: kata demi kata naik (anime.js)
   useEffect(() => {
@@ -130,7 +129,7 @@ export function Hero() {
       <Bird className="pointer-events-none absolute top-1/2 -right-[20%] -z-10 w-[120%] max-w-none -translate-y-1/2 text-gold/[0.05] md:-right-[8%] md:w-[70%]" />
 
       <div className="mx-auto grid min-h-svh max-w-7xl items-center gap-6 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pt-24 lg:pb-10">
-        <motion.div style={{ y: textY, opacity: fade }} className="relative z-10">
+        <motion.div style={{ y: textY }} className="relative z-10">
           <h1 ref={titleRef} className="text-[clamp(4.5rem,13vw,9.5rem)] leading-[0.95] font-medium tracking-tight">
             Marquis.
           </h1>
@@ -181,7 +180,7 @@ export function Hero() {
         {/* panggung piring */}
         <motion.div
           style={{ y: stageY }}
-          className="relative mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none"
+          className="relative mx-auto -mt-2 aspect-square w-full max-w-[24rem] sm:max-w-[30rem] lg:mt-0 lg:max-w-none"
           aria-label={t('Hidangan khas Marquis', 'Marquis signature dishes')}
           role="img"
         >
@@ -207,7 +206,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
     </section>
   )
 }

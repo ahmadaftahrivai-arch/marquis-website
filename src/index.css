@@ -151,6 +151,10 @@ html.custom-cursor * {
   cursor: none !important;
 }
 
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 @keyframes shine {
   to { background-position: -200% 0; }
 }

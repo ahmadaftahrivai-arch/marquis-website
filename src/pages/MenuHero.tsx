@@ -126,7 +126,7 @@ export function MenuHero() {
       <motion.div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center" {...enter(0.2, { y: 70 })}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={slide.id} className="flex flex-col items-center">
-            <h1 className="overflow-hidden pb-[0.12em] font-heading text-[clamp(2.9rem,12vw,10.5rem)] leading-[0.95] font-medium tracking-tight [text-shadow:0_6px_40px_rgb(0_0_0/0.45)]">
+            <h1 className="overflow-hidden pb-[0.12em] font-heading text-[clamp(2.8rem,8vw+1rem,6.5rem)] leading-[0.95] font-medium tracking-tight [text-shadow:0_6px_40px_rgb(0_0_0/0.45)]">
               <motion.span
                 className="block"
                 initial={reduce ? false : { y: '105%' }}

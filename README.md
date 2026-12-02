@@ -4,6 +4,13 @@
 
 **Stack:** Vite · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui (Base UI) · Motion (motion.dev) · anime.js v4
 
+![Marquis website: laptop & HP](docs/mockups/01-hero.jpg)
+
+| | |
+|---|---|
+| ![Halaman di HP](docs/mockups/02-mobile-pages.jpg) | ![Menu digital](docs/mockups/03-digital-menu.jpg) |
+| ![Signature & ulasan](docs/mockups/04-signature-reviews.jpg) | ![Instagram](docs/mockups/05-instagram.jpg) |
+
 ---
 
 ## Studi kasus singkat

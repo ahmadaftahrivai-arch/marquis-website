@@ -86,7 +86,7 @@ export function Signature() {
           <div className="absolute inset-[6%] rounded-full border border-gold/40" />
           <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.95),rgb(239_231_216/0.55)_62%,transparent_72%)]" />
           {/* garis progres autoplay melingkar */}
-          <svg viewBox="0 0 100 100" className="absolute inset-[6%] -rotate-90" aria-hidden>
+          <svg viewBox="0 0 100 100" className="absolute top-[6%] left-[6%] size-[88%] -rotate-90 overflow-visible" aria-hidden>
             <motion.circle
               key={`${index}-${tick}-${playing}`}
               cx="50"

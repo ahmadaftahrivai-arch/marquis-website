@@ -13,7 +13,7 @@ import { ArrowRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { openStatus, waLink } from '@/data/site'
 import { Link } from '@/lib/router'
-import { Bird, DrawnBird, Eyebrow, Logo } from './brand'
+import { Bird, Eyebrow, Logo } from './brand'
 import { Curtain, CURTAIN_DELAY, useFirstVisit } from './Curtain'
 import { useLang, useT } from '@/lib/i18n'
 import { responsive } from '@/lib/img'
@@ -131,7 +131,6 @@ export function Hero() {
 
       <div className="mx-auto grid min-h-svh max-w-7xl items-center gap-6 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pt-24 lg:pb-10">
         <motion.div style={{ y: textY, opacity: fade }} className="relative z-10">
-          <DrawnBird className="mb-6 h-14 w-auto sm:h-16" delay={D} />
           <h1 ref={titleRef} className="text-[clamp(4.5rem,13vw,9.5rem)] leading-[0.95] font-medium tracking-tight">
             Marquis.
           </h1>

@@ -11,7 +11,7 @@ type Review = (typeof reviews)[number]
 function Stars({ className = 'size-4' }: { className?: string }) {
   const t = useT()
   return (
-    <span className="flex gap-0.5 text-gold" aria-label={t('5 dari 5 bintang', '5 out of 5 stars')}>
+    <span role="img" className="flex gap-0.5 text-gold" aria-label={t('5 dari 5 bintang', '5 out of 5 stars')}>
       {Array.from({ length: 5 }).map((_, i) => (
         <StarIcon key={i} className={`${className} fill-current`} />
       ))}

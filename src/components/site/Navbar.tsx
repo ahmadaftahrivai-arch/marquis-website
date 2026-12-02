@@ -66,8 +66,9 @@ export function Navbar() {
         )}
       >
         <nav className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6" aria-label={t('Utama', 'Main')}>
-          <Link href="/" aria-label={t('Marquis, ke beranda', 'Marquis, home')}>
+          <Link href="/">
             <Logo />
+            <span className="sr-only">, {t('beranda', 'home')}</span>
           </Link>
           <ul className="hidden items-center gap-9 text-sm text-marble/75 md:flex">
             {links.map((l) => (
